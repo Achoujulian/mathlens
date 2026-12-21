@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#f5f7fb">
 <title>MathLens · 数学透镜</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#182837;--muted:#546779;--line:#e2e5e7;--soft:#eef2f5;--accent:#e75526;--deep:#af3713;--light:#fff0e7;--paper:#faf9f6}
+:root{--ink:#182837;--muted:#546779;--line:#e2e5e7;--soft:#eef2f5;--accent:#e75526;--deep:#af3713;--light:#fff0e7;--paper:#f5f7fb}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
 button,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button,a{touch-action:manipulation}
@@ -194,22 +194,366 @@ html[lang=en] #quiz .choices button{line-height:1.35}
 @media(max-width:1080px){.head{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}}
 @media(max-width:820px){nav{justify-content:space-between}html[lang=en] nav a{font-size:12px}html[lang=en] .intro h1{font-size:24px}html[lang=en] #achievement{position:static}html[lang=en] .intro{align-items:flex-start}html[lang=en] .row.intro{gap:5px}html[lang=en] #overlay .chip{font-size:11px}#language{width:32px;height:32px}}
 @media(max-width:380px){.head>.flex{gap:4px}#copy{padding:7px 8px;font-size:11px}.brand{font-size:20px;gap:5px}.brand svg{width:31px;height:31px}html[lang=en] .intro{display:block}html[lang=en] #achievement:not(:empty){margin-top:5px}html[lang=en] #moduleProgress a{font-size:10px}}
+/* Shared navigation */
+:root{--ink:#152338;--muted:#54657e;--line:#dfe5ef;--royal:#2858e6;--lite:#eef3ff;--softblue:#f6f8fd;--paper:#f5f7fb}
+html{scroll-padding-top:12px}
+body{overflow-x:hidden}
+.shell{width:min(92%,1220px)}
+.head{min-height:72px;flex-wrap:nowrap;gap:clamp(26px,4.2vw,64px)}
+.brand{font:700 26px/1 Arial,sans-serif;letter-spacing:-1.2px;gap:10px}
+.brand svg{width:37px;height:37px}
+.modes,.modes a,.utilities,.utilities button,.lessons,.coursebar,.course-name,#pages,.notehead,#pages button,.plotTools,.tools,#keys,#keys>span,.dragTip,.motion,.stepper,.picker,.headlineEq,.datum,.flip,.jump,.other,.other a,.insight{display:flex;align-items:center}
+.modes{align-self:stretch;gap:34px}
+.modes a,#pages button{gap:8px;text-decoration:none;color:#536079;font-size:16px;font-weight:550;height:100%;border-bottom:3px solid transparent;padding:3px 2px 0;white-space:nowrap;justify-content:center}
+.modes a[aria-current],#pages button[aria-pressed=true]{color:var(--royal);border-bottom-color:var(--royal);font-weight:680}
+.modes a svg{width:21px;height:21px}
+.utilities{gap:22px;margin-left:auto;color:#36465f}
+.utilities button{font-size:14px;color:inherit;min-height:38px;gap:7px;font-weight:560}
+#historyBtn{position:relative}
+#language{font-size:14px;width:auto;height:auto;border:none;border-radius:5px;font-weight:600;background:transparent}
+#copy{border-radius:9px;border-color:#dbe2ed;padding:8px 14px;box-shadow:0 1px 2px #1b365008;background:#fff}
+#volume{width:34px;height:34px;min-height:34px}
+.coursebar{justify-content:space-between;gap:15px;margin:26px 0 22px}
+.course-name{font-size:clamp(25px,2.4vw,32px);line-height:1.32;font-weight:760;letter-spacing:-.9px;gap:9px;white-space:nowrap}
+.course-name:disabled{opacity:1}
+.course-name svg{width:22px;height:22px;color:#64748b;stroke-width:2.2}
+.coursebar nav{gap:5px;width:auto;order:0;justify-content:flex-start}
+.coursebar nav a{font-weight:560;font-size:15px;line-height:1.4;flex:none;flex-direction:row;padding:10px clamp(11px,1.25vw,19px);border-radius:10px;gap:8px;color:#4e5d74}
+.coursebar nav a svg{width:20px;height:20px}
+.coursebar .lessons a[aria-current]{background:#e4ecff;color:#204fd8;font-weight:650}
+#nav a[aria-current]{background:var(--light);color:var(--deep)}
+#classic .intro{margin-top:0}
+#classic #lab{border-radius:18px}
+#classic #quiz,#classic #learn{border-radius:14px}
+#classic #moduleProgress a{font-size:14px}
+#classic footer,#study footer{font-size:14px}
+#study footer{margin-top:30px}
+#study button{transition:color .16s,background .16s,border-color .16s}
+#workspace,#notebook{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 10px #16386504,0 1px 3px #16386503;overflow:hidden}
+#workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,31vw,396px)}
+#plot{min-width:0;display:flex;flex-direction:column;position:relative}
+.plotTools,.notehead{justify-content:space-between;gap:8px}
+.plotTools{padding:14px 19px 13px 24px;min-height:61px;border-bottom:1px solid #e8edf6}
+#keys{gap:10px 23px;flex-wrap:wrap;line-height:1.28}
+#keys>span{font-size:14px;font-weight:530;gap:7px;color:#364760;white-space:nowrap}
+#keys>span>i{width:23px;border-top:3px solid;border-radius:1px}
+.expr{font:italic 1.16em/1.28 'Cambria Math',Cambria,Georgia,'Times New Roman',serif;letter-spacing:.01em;color:inherit;font-variant-numeric:lining-nums}
+.tools{gap:7px}
+.tool{min-width:34px;min-height:34px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:#45556f;background:#fff}
+.tool svg{width:18px;height:18px}
+.tool[aria-pressed=true]{color:var(--royal);border-color:#cfdbf7;background:#f1f5ff}
+.canvas{position:relative;flex:1;min-height:clamp(350px,42vh,500px);background:#fcfdff}
+#figure{position:absolute;width:100%;height:100%;inset:0;display:block;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:crosshair;touch-action:pan-y pinch-zoom;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+#workspace[data-lesson=extrema] #figure{cursor:default}
+#workspace[data-lesson=roots] #figure{touch-action:pan-x pinch-zoom;cursor:ns-resize}
+#figure .dragHandle{cursor:grab;touch-action:none}
+#figure .dragHandle:active{cursor:grabbing}
+.zoomTools{position:absolute;bottom:15px;right:15px;display:grid;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 2px 6px #0c254012}
+.zoomTools button{min-width:35px;min-height:35px;border:none;border-radius:0}
+.zoomTools button+button{border-top:1px solid var(--line)}
+.zoomTools button:focus-visible{outline-offset:-3px}
+.zoomTools svg{width:18px;height:18px}
+.dragTip{padding:13px 23px;font-size:14px;color:#596982;gap:8px;border-top:1px solid #e8edf6}
+.dragTip svg{color:#62748f;width:18px;height:18px}
+#controls{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:21px;padding:26px 28px 25px;border-left:1px solid var(--line)}
+#workspace[data-lesson=transform] #controls{gap:13px}
+.picker,.headlineEq{gap:10px;font-size:24px;line-height:1.3;color:var(--ink);position:relative;justify-content:space-between}
+.picker{border:1px solid #d9e0eb;border-radius:11px;padding:10px 15px;background:#fff;box-shadow:0 1px 2px #18274804;cursor:pointer}
+.picker svg{color:#526780;width:21px;height:21px}
+.picker:focus-within{outline:2px solid #5187ef}
+#selectFn{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:20px Cambria,Georgia,serif;appearance:none}
+.sliderBox label{font-size:15px;font-weight:610;white-space:nowrap}
+.sliderBox label .expr{margin-left:3px;font-size:19px}
+.stepper{border:1px solid #dce3f0;border-radius:8px;color:#384a65}
+.stepper button{width:31px;min-height:33px;border-radius:7px}
+.stepper button svg{width:16px;height:16px;stroke-width:2}
+.stepper input{width:63px;color:#224fd1;font-size:16px;line-height:1.15;font-weight:650;text-align:center;border:solid #e3e8f2;border-width:0 1px;background:#f6f8ff;height:33px;border-radius:0;font-variant-numeric:tabular-nums;padding:0}
+#controls input[type=range]{--c:var(--royal);display:block;height:33px;margin:5px 0 0}
+#controls input[type=range]::-webkit-slider-runnable-track{height:5px}
+#controls input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 2px #fff,0 2px 6px #031a5230;width:18px;height:18px;margin-top:-6.5px;border:4px solid var(--royal)}
+.scale{color:#65728a;font-variant-numeric:tabular-nums;font-size:13px;display:grid;grid-template-columns:1fr 1fr 1fr;line-height:1.1;padding:0 3px}
+.scale span:nth-child(2){text-align:center}.scale span:last-child{text-align:right}
+#readings{background:#f4f7fd;border-radius:12px;padding:2px 17px}
+.datum{justify-content:space-between;gap:6px;color:#53637d;font-size:14px;padding:14px 0}
+.datum+.datum,.insight{border-top:1px solid #dfe6f3}
+.datum strong{color:#172741;font-weight:620;font-size:17px;text-align:right;line-height:1.3}
+.datum strong .expr{font-size:20px}
+.datum.mainValue,.datum.tangentValue{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 0}
+.datum.mainValue strong,.datum.tangentValue strong{text-align:left}
+.datum.mainValue .expr,.datum.tangentValue .expr{font-size:22px}
+.datum em{font-style:normal;color:#2352d6;font-weight:650}
+.datum.tangentValue strong{color:#c64b15}
+.datum.bad strong{color:#b3314b}.datum.good strong{color:#08775f}
+.insight{font-size:15px;line-height:1.65;color:#41536e;align-items:flex-start;gap:8px;padding:13px 0}
+.insight svg{color:var(--royal);margin-top:2px}
+.toggles{display:grid;gap:14px}
+.flip{justify-content:space-between;width:100%;font-weight:500;font-size:15px;min-height:24px;white-space:normal;text-align:left;gap:10px}
+.flip i{width:38px;height:22px;border-radius:20px;background:#cdd5e1;padding:3px;flex:none}
+.flip i:after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0002;transition:transform .18s}
+.flip[aria-checked=true] i{background:var(--royal)}
+.flip[aria-checked=true] i:after{transform:translateX(16px)}
+.motion{gap:11px}
+.motion button,.fillAnswer button,.cta{height:45px;padding:0 17px;border-radius:10px;font-weight:620;font-size:15px}
+#animatePlot,.fillAnswer button,.cta{background:var(--royal);color:white;flex:1;box-shadow:0 2px 3px #153d8914}
+#restorePlot,.shortcuts button,.practice button.choice,.outlineBtn{border:1px solid #dbe2ec;background:#fff;color:#364760}
+#restorePlot{padding:0 20px}
+#animatePlot svg{width:17px;height:17px}
+.shortcuts{display:flex;gap:6px;margin-top:-4px}
+.shortcuts button{flex:1;font-size:14px;min-height:36px;border-radius:8px}
+.shortcuts button[aria-pressed=true]{border-color:#8da5ed;background:var(--lite);color:var(--royal)}
+#workspace.enlarged{border-radius:0;position:fixed;inset:0;z-index:6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:row;overflow:auto}
+#workspace.enlarged #plot{flex:1}
+#workspace.enlarged #controls{display:none}
+#workspace.enlarged .canvas{min-height:200px}
+.locked{overflow:hidden}
+
+#notebook{margin-top:20px}
+.notehead{border-bottom:1px solid var(--line);padding:0 26px}
+#pages{gap:32px;height:60px}
+#tabProgress{font-size:14px;color:#53647c;font-weight:500;gap:9px}
+.pips{display:flex;gap:4px}.pips i{width:20px;height:5px;border-radius:3px;background:#dde4f0}.pips i.filled{background:#2e60e3}
+#pageBody{padding:24px 28px 27px;font-size:16px;line-height:1.76;color:#3f506b}
+#pageBody h2,#pageBody h3,#records h2,#directory h2{font-size:21px;line-height:1.46;font-weight:700;margin:0;color:var(--ink);letter-spacing:-.25px}
+#pageBody p{margin:9px 0}
+#pageBody a,.other a,.reviewBtn,.textAction{color:#244fc4;text-decoration:none}
+.reasoning{display:grid;grid-template-columns:1.08fr 1fr;gap:44px;align-items:start}
+.reasoning .formula,.worked .formula{padding:14px 18px;border-radius:10px;margin:6px 0 12px;background:#f2f6ff;font-size:19px;color:#143a90;line-height:1.7;overflow-wrap:anywhere}
+.formula .expr{line-height:1.55}
+.fraction{display:inline-flex;vertical-align:middle;text-align:center;flex-direction:column;line-height:1.35;margin:0 5px}.fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
+.caution{padding-left:14px;border-left:3px solid #f0a25a}
+.noteflow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.textAction,.outlineBtn{font-size:15px}
+.outlineBtn{border-radius:9px;padding:9px 14px}
+.worked{max-width:910px}
+.steps{margin-top:16px}
+.steps details,.why{border-top:1px solid var(--line)}
+.steps summary,.why summary{padding:14px 0;color:#24416e;justify-content:space-between}
+.steps summary svg,.why summary svg{margin-left:auto}
+.steps details>div{padding:0 6px 12px 0}
+.questionCount{color:#596983;font-size:14px;font-weight:550}
+.questionTabs{display:flex;gap:8px;align-items:center}
+.questionTabs button{width:33px;height:33px;border-radius:8px;background:#f1f4f9;border:1px solid transparent;color:#445773}
+.questionTabs button.passed{background:#deefe8;color:#086047}
+.questionTabs button.missed{background:#ffefed;color:#b13629}
+.questionTabs button[aria-pressed=true]{border-color:var(--royal);color:#1545ca}
+#pageBody .practice h3{margin:13px 0}
+.choiceGrid{display:flex;flex-wrap:wrap;gap:12px}
+.practice button.choice{justify-content:flex-start;min-height:50px;padding:11px 14px;flex:1 1 180px;border-radius:10px;gap:12px;white-space:normal;line-height:1.45;font-size:16px;font-weight:510;text-align:left}
+.choice b{background:#f2f5fb;min-width:25px;text-align:center;border-radius:6px;color:#425d88;font-size:14px}
+.practice button.choice[disabled]{opacity:.83}
+.practice button.choice.yes{color:#006951;background:#eafff4;border-color:#7bc9b3}
+.practice button.choice.no{color:#a32b37;background:#fff0f1;border-color:#efadb3}
+.fillAnswer{display:flex;align-items:center;gap:12px}
+.fillAnswer input{width:min(230px,50%);border-radius:9px;border:1px solid #b9c7dc;height:45px;padding:0 12px;color:#173363}
+.fillAnswer button{flex:none}
+#verdict:not(:empty){margin-top:14px;padding:12px 16px;background:#f4f7fc;border-radius:9px}
+#verdict b{margin-right:8px}
+#verdict .yes{color:#08634f}#verdict .no{color:#a32b37}
+.other{flex-wrap:wrap;gap:16px 26px;margin:24px 2px;font-size:15px}
+.other a{gap:6px}
+.other a svg{width:18px;height:18px}
+#directory,#records{width:min(430px,93vw);border:1px solid #e3e8ef;border-radius:18px;box-shadow:0 20px 80px #0a163829;max-height:87dvh;padding:22px 24px;color:var(--ink);overscroll-behavior:contain}
+#directory::backdrop,#records::backdrop{background:#12203a63;backdrop-filter:blur(3px)}
+#records p{font-size:14px;color:#51617b;line-height:1.55;margin:10px 0}
+.part{padding-top:13px;margin-top:13px;border-top:1px solid var(--line)}
+.part .row{margin-bottom:6px;color:#425577;font-size:15px}
+.part .row>span,.part .jump span{font-size:14px;color:#5b6c89;font-variant-numeric:tabular-nums}
+.jump{padding:9px 8px;border-radius:9px;color:#223653;gap:10px;text-decoration:none}
+.jump svg{width:19px;color:var(--royal)}
+.jump svg+svg,.jump span{margin-left:auto}
+.reviewBtn{padding:7px;font-size:15px}
+@media(hover:hover){
+ .modes a:hover,#pages button:hover,.utilities button:hover,.course-name:enabled:hover,.textAction:hover,.other a:hover,#tabProgress:hover{color:var(--royal)}
+ .tool:hover,.stepper button:hover,.shortcuts button:hover,.practice button.choice:enabled:hover,.jump:hover,.outlineBtn:hover,#restorePlot:hover,.coursebar .lessons a:hover{background:var(--lite);color:var(--royal)}
+ .picker:hover{border-color:#839eee}
+ #animatePlot:hover,.cta:hover,.fillAnswer button:hover{background:#1748d2}
+}
+@media(max-width:1130px){
+ .shell{width:94%}.head{gap:36px}.modes{gap:26px}.utilities{gap:16px}
+ #controls{padding:22px;gap:17px}
+ .coursebar nav a{font-size:14px;padding:10px;gap:5px}
+ .coursebar nav a svg{width:19px;height:19px}
+ #keys{gap:6px 13px}
+ .reasoning{gap:26px}
+}
+@media(max-width:960px){
+ .head{gap:23px;min-height:66px}.brand{font-size:23px}.brand svg{width:32px;height:32px}
+ .modes{gap:19px}.modes a{font-size:15px;gap:6px}
+ .utilities{gap:13px}#historyBtn span{display:none}
+ #workspace{grid-template-columns:minmax(0,1fr) 320px}
+ #controls{padding:20px;gap:17px}
+ .coursebar{flex-wrap:wrap;gap:12px;margin:20px 0 15px}
+ .coursebar nav{flex:1;justify-content:flex-end;gap:4px}
+ .coursebar nav a{font-size:14px;padding:9px 10px;gap:6px}
+ .coursebar .lessons a svg{display:none}
+ .plotTools{padding:12px 14px}.dragTip{padding:12px 14px}
+ #keys>span{font-size:14px;gap:5px}#keys>span>i{width:17px}
+ .scale{font-size:12px}.picker,.headlineEq{font-size:22px}
+ .notehead{padding:0 19px}#pages{gap:25px}#pageBody{padding:20px}
+ .reasoning{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:820px){
+ .shell{width:min(94%,660px)}
+ .head{padding:0;gap:15px;flex-wrap:nowrap}
+ .brand{font-size:22px;gap:7px}
+ .brand svg{width:30px;height:30px}
+ .modes{gap:14px}
+ .modes a{gap:4px;font-size:14px}
+ .modes a svg{display:none}
+ .utilities{gap:10px}#copy{width:33px;height:33px;padding:0;min-height:33px}
+ #copy span{display:none}#language svg{display:none}
+ .coursebar{gap:11px;margin:17px 0 13px}
+ .coursebar nav.lessons{flex:none;width:100%;justify-content:space-between}
+ .coursebar nav a{font-size:14px;min-height:38px;padding:7px 8px}
+ .course-name{font-size:24px}
+ #workspace{display:block}#workspace,#notebook{border-radius:14px}
+ .canvas{min-height:clamp(260px,54vw,356px)}
+ .plotTools{min-height:49px;padding:8px 14px}
+ .dragTip{padding:9px 14px}
+ #controls{border:0;border-top:1px solid var(--line);gap:16px;padding:18px 20px}
+ #readings{display:flex;flex-wrap:wrap;padding:13px 15px;gap:14px;align-items:stretch}
+ .datum,.datum.mainValue,.datum.tangentValue{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:0}
+ .datum+.datum{border-left:1px solid #dbe3f3;border-top:0;padding-left:14px}
+ .datum strong,.datum.mainValue strong,.datum.tangentValue strong{text-align:left;overflow-wrap:anywhere}
+ .datum strong .expr,.datum.mainValue .expr,.datum.tangentValue .expr{font-size:19px}
+ .insight{flex:1 1 100%;padding:10px 0 0}
+ .toggles{grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px 25px}
+ .picker{padding:8px 13px}
+ .sliderBox label,.flip{font-size:15px}
+ #notebook{margin-top:15px}#pages{height:54px;gap:20px}
+ #pages button{font-size:15px;padding:3px 0 0;gap:5px}
+ #tabProgress .pips{display:none}#tabProgress{font-size:13px}
+ .choiceGrid{display:grid;grid-template-columns:1fr;gap:9px}
+ #classic .coursebar .course-name{font-size:21px}
+}
+@media(max-width:610px){
+ .shell{width:calc(100% - 28px)}
+ .head{flex-wrap:wrap;gap:0;min-height:0;padding:10px 0 0}
+ .utilities,#classic .utilities{gap:15px}
+ #copy{width:auto;height:auto;padding:0 3px;border:0;box-shadow:none}
+ #language{font-size:14px;gap:5px}
+ #language svg{display:block;width:17px}
+ .utilities button{min-width:30px;min-height:34px}
+ #historyBtn svg,#copy svg{width:20px;height:20px}
+ .modes{width:100%;order:3;gap:18px;height:47px;justify-content:space-around}
+ .modes a{flex:1;font-size:16px;gap:7px}
+ .modes a svg{display:block;width:19px}
+ .coursebar{margin:15px 0 12px;gap:9px}
+ .course-name{font-size:23px;gap:5px}
+ .coursebar nav.lessons{justify-content:flex-start;overflow:auto;scrollbar-width:none;margin-right:-14px;width:calc(100% + 14px);padding-right:14px;gap:4px}
+ .coursebar nav.lessons::-webkit-scrollbar{display:none}
+ .coursebar nav a{padding:8px 11px;border-radius:9px}
+ #classic .coursebar{gap:5px}
+ #classic .coursebar nav{flex:none;width:auto;gap:2px}
+ #classic #nav a{padding:6px 9px}
+ #classic #nav svg{display:none}
+ .canvas{min-height:clamp(230px,65vw,315px)}
+ .plotTools{padding:8px 11px;gap:4px}
+ .tools{gap:4px}.tools .tool{min-height:31px;min-width:31px}
+ .tool svg{width:17px;height:17px}
+ #keys{gap:5px 11px}
+ #keys>span{font-size:13px}
+ #keys>span>i{width:15px}
+ .dragTip{font-size:13px;padding:9px 12px;gap:6px;line-height:1.5}
+ .zoomTools{right:7px;bottom:8px}
+ .zoomTools button{min-width:31px;min-height:31px}
+ #controls{padding:15px 16px;gap:15px}
+ #controls .picker{font-size:20px}
+ #readings{padding:12px;gap:9px}
+ .datum+.datum{padding-left:10px}
+ .datum strong .expr,.datum.mainValue .expr,.datum.tangentValue .expr{font-size:18px}
+ .datum{font-size:13px}
+ .datum.mainValue{flex:1.15}
+ .datum:nth-child(3){flex:1 1 100%;border:0;padding:5px 0 0;flex-direction:row;justify-content:space-between}
+ .toggles{gap:12px}
+ .motion button{height:43px}
+ .notehead{padding:0 15px}#pages{width:100%;justify-content:space-between;height:50px;gap:5px}#pages button{font-size:14px;gap:4px}#pages button svg{width:17px;height:17px}
+ #tabProgress{display:none}
+ #pageBody{padding:16px}
+ #pageBody h2,#pageBody h3{font-size:19px}
+ .reasoning .formula,.worked .formula{padding:12px;font-size:17px}
+ .other{gap:8px 16px}.other b{width:100%}
+ .noteflow{gap:10px 17px}
+ .questionCount{font-size:13px}
+ #classic .intro h1{font-size:24px}
+ html[lang=en] #classic .coursebar{flex-wrap:wrap}
+ html[lang=en] #classic .coursebar nav{width:100%;justify-content:flex-start}
+}
+@media(max-width:410px){
+ html[lang=en] #pages button svg{display:none}
+ #classic .coursebar .course-name{font-size:19px}
+ #classic #nav a{padding:6px 8px}
+ .other a{font-size:14px}
+}
+@media(max-width:365px){
+ .utilities{gap:8px}
+ .shell{width:calc(100% - 20px)}
+ #pages button svg{display:none}
+ .coursebar nav.lessons{width:calc(100% + 10px);margin-right:-10px}
+ .stepper input{width:50px}
+ #controls{padding:13px}
+ #classic .coursebar nav{flex-wrap:wrap}
+ #classic #nav a{min-width:0;padding:5px 6px;font-size:13px}
+ .datum strong .expr,.datum.mainValue .expr,.datum.tangentValue .expr{font-size:17px}
+}
+
+/* Keep all five lesson links in view and protect the drawing area on phones. */
+.shortName{display:none}
+.localSign{font-size:13px;margin-left:10px;color:#2454b8;letter-spacing:0;font-weight:500}
+@media(max-width:820px){
+ .localSign{display:block;margin:3px 0 0;font-size:13px}
+ .datum.mainValue>span{line-height:1.3}
+ .datum.tangentValue{justify-content:space-between}
+}
+@media(max-width:610px){
+ .shortName{display:inline}.fullName{display:none}
+ .coursebar nav.lessons{margin:0;width:100%;padding:0;justify-content:space-between;gap:1px}
+ .coursebar nav.lessons a{padding:6px clamp(3px,1.3vw,9px);font-size:clamp(13px,3.55vw,15px);min-height:36px}
+ .coursebar nav.lessons a:first-child:not([aria-current]){padding-left:0}
+ .coursebar nav.lessons a:last-child:not([aria-current]){padding-right:1px}
+ html[lang=en] .coursebar nav.lessons a{font-size:clamp(12px,3.3vw,14px)}
+ .zoomTools{grid-template-columns:repeat(3,1fr);bottom:-41px;right:8px;box-shadow:none}
+ .zoomTools button+button{border:0;border-left:1px solid var(--line)}
+ .dragTip{padding:7px 110px 7px 11px;min-height:49px}
+ .dragTip #gesture{line-height:1.35}
+ .dragTip svg{width:16px}
+ #keys>span{gap:4px}
+}
+@media(max-width:360px){
+ .coursebar nav.lessons a{padding:6px 2px}
+ html[lang=en] .coursebar nav.lessons a{font-size:12px;letter-spacing:-.25px}
+ .dragTip svg{display:none}
+ .dragTip{padding-left:9px;font-size:13px}
+ #keys{gap:6px 8px}
+ .stepper button{width:28px}
+}
+
+.shape{display:grid;gap:12px;font-size:15px}
+.shape b{font-weight:610}
+.shape .shortcuts{margin:0}
+#controls:has(.shape){gap:15px}
+.visuallyHidden{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap;margin:-1px;padding:0}
 </style>
 </head>
 <body>
 <header>
  <div class="shell head">
-  <a class="brand" href="#basket" aria-label="MathLens 首页">
+  <a class="brand" href="#derivative" aria-label="MathLens 首页">
    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#17333e"/><path d="M6 10Q19 53 34 9" stroke="#91ead2" fill="none" stroke-width="3.3" stroke-linecap="round"/><path d="M11 32L33 12" stroke="white" stroke-width="3.2" stroke-linecap="round"/><circle cx="25" cy="19.5" r="4.3" fill="#ff975b"/></svg>MathLens
   </a>
-  <nav id="nav" aria-label="切换数学实验"></nav>
-  <div class="flex">
+  <div class="modes" id="modes"></div>
+  <div class="flex utilities">
+   <button id="historyBtn" aria-haspopup="dialog"></button>
    <button id="language" class="round" aria-label="Switch language">EN</button><button class="round" id="volume" aria-label="开启音效"></button>
    <button id="copy" title="复制本实验网址"></button>
   </div>
  </div>
 </header>
-<main class="shell">
+<dialog id="records"></dialog>
+<dialog id="directory"></dialog>
+<main class="shell" id="study" hidden></main>
+<main class="shell" id="classic" hidden>
+ <div class="coursebar"><button type="button" class="course-name" id="classicMenu" aria-haspopup="dialog"></button><nav id="nav" aria-label="切换数学实验"></nav></div>
  <div class="row intro">
   <div><h1 id="heading"></h1><p id="lead"></p></div>
   <div id="achievement" class="flex"></div>
@@ -229,7 +573,7 @@ html[lang=en] #quiz .choices button{line-height:1.35}
    <h3 id="qText"></h3><div id="answers" class="choices"></div><p id="answer" aria-live="polite" hidden></p>
  </section>
  <footer class="row">
-  <span>MathLens &nbsp;·&nbsp; v0.3</span>
+  <span>MathLens &nbsp;·&nbsp; v0.4</span>
   <a href="https://github.com/Achoujulian/mathlens" target="_blank" rel="noopener noreferrer" id="repo">GitHub 源码</a>
  </footer>
 </main>
@@ -258,8 +602,759 @@ setLocale();
 language.onclick=()=>{
  const next=english?'zh':'en';
  try{localStorage.setItem('ML-language',next)}catch(e){}
- const u=new URL(location.href);u.searchParams.set('lang',next);location.href=u.href;
+ location.href=ML.linkFor(location.href,next);
 };
+
+// MathLens: one bilingual study workspace, alongside the original experiments.
+const ML=(()=>{
+ 'use strict';
+ const $=key=>document.getElementById(key), T=(zh,en)=>english?en:zh;
+ const math=(s)=>'<span class="expr">'+s+'</span>';
+ const symbols={
+  book:'<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>',
+  fun:'<path d="M8 5h8q4 0 5 6l1 6q0 6-6-1H8q-6 7-6 1l1-6q1-6 5-6Z"/><path d="M6 10h4m-2-2v4m7-1h.3m2.5-2h.2"/>',
+  globe:'<circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4" ry="9.3"/><path d="M3 12h18"/>',
+  history:'<path d="M3 4v5h5M3.5 9A9 9 0 1 1 4 16M12 7v5l3.5 2"/>',
+  share:'<path d="M8 14 16 6M10 6h6v6M11 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-5"/>',
+  link:'<path d="M9 15l6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-2 2m-4 4-2 2a4.25 4.25 0 1 1-6-6l2-2"/>',
+  down:'<path d="m6.5 9 5.5 5.5L17.5 9"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  transform:'<path d="M3 3v18h18M6 6q7 24 14-1"/>',
+  derivative:'<path d="M3 4Q7 28 21 10M4 21 21 10"/><circle cx="14.5" cy="14.2" r="2" fill="currentColor"/>',
+  extrema:'<path d="M2 18Q6 -5 12 12T22 6"/><circle cx="7" cy="5.7" r="1.7" fill="currentColor"/><circle cx="17" cy="18" r="1.7" fill="currentColor"/>',
+  roots:'<path d="M3 4Q12 35 21 4M2 12h20"/><circle cx="5.7" cy="12" r="1.65" fill="currentColor"/><circle cx="18.3" cy="12" r="1.65" fill="currentColor"/>',
+  bound:'<path d="M5 5 19 11 5 17M5 21h14"/>',
+  grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18" />',
+  full:'<path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/>',
+  shrink:'<path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/>',
+  reset:'<path d="M3 4v5h5M3.5 9A9 9 0 1 1 4 16"/>',
+  play:'<path fill="currentColor" stroke-width="1.2" d="M6 4q0-2 2-1l12 8q1.5 1 0 2L8 21q-2 1-2-1Z"/>',
+  pause:'<path stroke-width="4" d="M8 5v14M16 5v14"/>',
+  hand:'<path d="M8 13V4.8a1.55 1.55 0 0 1 3.1 0V11 9a1.55 1.55 0 0 1 3.1 0v2-1a1.55 1.55 0 0 1 3.1 0v2-1a1.55 1.55 0 0 1 3.1 0v3q0 8-7 8-4 0-6-3l-4-5q-1-2 1-2l3.6 2"/>',
+  derive:'<path d="M4 6a2 2 0 0 1 2-2h7M4 6v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M9 15l1-4 9-9 3 3-9 9z"/>',
+  sample:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/>',
+  test:'<path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m3-1v7"/>',
+  plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+  check:'<path d="m4 13 5 5L20 6"/>',
+  tip:'<path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/>',
+  trig:'<circle cx="11" cy="12" r="8.5"/><path d="M2 12h20M11 3v18m0-9 6-6"/>',
+  list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/>'
+ };
+ const ic=name=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[name]+'</svg>';
+ const label=(el,name)=>{el.title=name;el.setAttribute('aria-label',name)};
+ const iconBtn=(id,name,desc)=>'<button type="button" class="tool" id="'+id+'" title="'+desc+'" aria-label="'+desc+'">'+ic(name)+'</button>';
+ const topics={
+  transform:T('函数变换','Transformations'),derivative:T('导数与切线','Tangents'),
+  extrema:T('单调性与极值','Extrema'),roots:T('数形结合','Root counts'),bound:T('恒成立问题','Inequalities')
+ };
+ const compact={transform:T('函数变换','Shifts'),derivative:T('导数切线','Tangent'),extrema:T('单调极值','Extrema'),roots:T('数形结合','Roots'),bound:T('恒成立','Bounds')};
+ const groups=[Object.keys(topics),['slope','trig'],['basket','orbit','sound']];
+ const names={...topics,slope:T('割线逼近切线','From secant to tangent'),trig:T('单位圆与三角函数','Unit circle and waves'),basket:T('抛物线投篮','Basketball'),orbit:T('双焦点台球','Billiards'),sound:T('看见和音','Harmony')};
+ const categories=[T('函数与导数','Functions'),T('基础实验','Foundations'),T('趣味实验','Playground')];
+ const section=id=>groups.findIndex(a=>a.includes(id));
+ const sameSection=(a,b)=>section(a)===section(b);
+ const current=(el,bool)=>{if(bool)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')};
+ const getSaved=key=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
+ const key='ML-course-v4', restored=getSaved(key);
+ const valid=new Set(groups[0].flatMap(id=>[0,1,2].map(j=>id+'-'+j)));
+ const restore=a=>new Set(Array.isArray(a)?a.filter(s=>valid.has(s)):[]);
+ const correct=restore(restored.correct),missed=restore(restored.missed), positions={};
+ for(const id of groups[0])positions[id]=[0,1,2].includes(restored.positions?.[id])?restored.positions[id]:0;
+ function save(){try{localStorage.setItem(key,JSON.stringify({correct:[...correct],missed:[...missed],positions}))}catch{}}
+ const count=id=>[0,1,2].filter(n=>correct.has(id+'-'+n)).length;
+ let id='',mode=0,tab=0,returnStudy='derivative',returnPlay='basket',oldJump,pending=null;
+ const memories={};
+ $('modes').innerHTML='<a id="navStudy" href="#derivative">'+ic('book')+T('专题学习','Study')+'</a><a id="navPlay" href="#basket">'+ic('fun')+T('趣味实验','Play')+'</a>';
+ $('historyBtn').innerHTML=ic('history')+'<span>'+T('学习记录','Progress')+'</span>';
+ label($('historyBtn'),T('学习记录','Progress'));
+ $('language').innerHTML=ic('globe')+$('language').textContent;
+ $('copy').innerHTML=ic('link')+'<span>'+T('分享','Share')+'</span>';
+ $('study').innerHTML=`<h1 id="topicTitle" class="visuallyHidden"></h1><div class="coursebar"><button class="course-name" id="courseMenu" aria-haspopup="dialog"></button>
+  <nav class="lessons" aria-label="${T('切换专题','Topics')}">${groups[0].map(k=>'<a id="go-'+k+'" aria-label="'+topics[k]+'" href="#'+k+'">'+ic(k)+'<span class="fullName">'+topics[k]+'</span><span class="shortName">'+compact[k]+'</span></a>').join('')}</nav></div>
+  <section id="workspace">
+   <div id="plot">
+    <div class="plotTools"><div id="keys"></div><div class="tools">${iconBtn('gridLines','grid',T('显示网格','Grid'))}${iconBtn('expand','full',T('放大图像','Expand graph'))}</div></div>
+    <div class="canvas"><svg id="figure" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+     <div class="zoomTools">${iconBtn('zoomIn','plus',T('放大','Zoom in'))}${iconBtn('zoomOut','minus',T('缩小','Zoom out'))}${iconBtn('homePlot','reset',T('复原视图','Reset view'))}</div>
+    </div>
+    <div class="dragTip">${ic('hand')}<span id="gesture"></span></div>
+   </div>
+   <div id="controls"></div>
+  </section>
+  <section id="notebook">
+   <div class="notehead"><div id="pages">${['book','sample','test'].map((s,j)=>'<button data-page="'+j+'">'+ic(s)+[T('原理推导','Derivation'),T('例题拆解','Worked example'),T('变式训练','Practice')][j]+'</button>').join('')}</div>
+    <button id="tabProgress"></button></div>
+   <div id="pageBody"></div>
+  </section>
+  <div class="other"><b>${T('基础实验','Foundations')}</b><a href="#slope">${ic('derivative')}${names.slope}</a><a href="#trig">${ic('trig')}${names.trig}</a></div>
+  <footer class="row"><span>MathLens &nbsp;·&nbsp; v0.4</span><a href="https://github.com/Achoujulian/mathlens" target="_blank" rel="noopener noreferrer">${T('GitHub 源码','GitHub source')}</a></footer>`;
+ $('courseMenu').innerHTML=categories[0]+ic('down');
+ $('courseMenu').onclick=$('classicMenu').onclick=()=>overview(false);
+ $('historyBtn').onclick=()=>overview(true);
+ function overview(records){
+  const dlg=$(records?'records':'directory'),old=getSaved('ML-study-v3'),done=new Set(Array.isArray(old.passed)?old.passed:[]),errors=new Set(Array.isArray(old.missed)?old.missed:[]);
+  const heading=records?T('学习记录','Progress'):T('专题目录','Topics');
+  const sectionList=records?[0,1,2]:[0,1];
+  dlg.setAttribute('aria-label',heading);
+  dlg.innerHTML='<div class="row"><h2>'+heading+'</h2>'+iconBtn('dismiss','close',T('关闭','Close'))+'</div>'+
+   (records?'<p>'+T('按每道题最近一次作答统计，记录保存在此浏览器中。','Your latest result for each question is saved in this browser.')+'</p>':'')+
+   sectionList.map(j=>{
+    const tests=k=>[0,1,2].map(n=>k+'-'+n),passed=j?done:correct,bad=j?errors:missed;
+    const all=groups[j].flatMap(tests),total=all.filter(k=>passed.has(k)).length,review=all.filter(k=>bad.has(k));
+    return '<div class="part"><div class="row"><b>'+categories[j]+'</b>'+(records?'<span>'+total+' / '+all.length+'</span>':'')+'</div>'+
+     groups[j].map(k=>'<a class="jump" href="#'+k+'">'+ic(k==='slope'?'derivative':j===2?'fun':k)+names[k]+(records?'<span>'+tests(k).filter(a=>passed.has(a)).length+' / 3</span>':(id===k?ic('check'):''))+'</a>').join('')+
+     (records&&review.length?'<button class="reviewBtn" data-review="'+review[0]+'">'+T('复习错题 · '+review.length,'Review errors · '+review.length)+'</button>':'')+'</div>';
+   }).join('');
+  dlg.onclick=e=>{
+   if(e.target.closest('#dismiss'))return dlg.close();
+   const jump=e.target.closest('a'),b=e.target.closest('[data-review]');
+   if(jump){dlg.close();if(jump.hash==='#'+id){e.preventDefault();scrollTo(0,0)}return}
+   if(!b)return;
+   dlg.close();const [target,n]=b.dataset.review.split('-');
+   if(section(target))return oldJump(target,+n);
+   if(target===id){positions[id]=+n;openPage(2,true)}
+   else{pending=+n;location.hash=target}
+  };
+  dlg.showModal();dlg.scrollTop=0;
+ }
+ // Share only experiment settings. Scores and answers never enter the URL.
+ function linkFor(base,lang){
+  const url=new URL(base);url.search='';url.searchParams.set('lang',lang);
+  if(mode)return url.href;
+  url.hash=id;url.searchParams.set('lesson',id);
+  for(const [key,initial] of Object.entries(defaults[id])){
+   if(state[key]!==initial)url.searchParams.set(key,typeof initial==='boolean'?Number(state[key]):state[key])
+  }
+  return url.href;
+ }
+ function loadShared(){
+  const query=new URLSearchParams(location.search);
+  if(query.get('lesson')!==id)return;
+  for(const [key,initial] of Object.entries(defaults[id])){
+   if(typeof initial==='boolean'&&query.has(key))state[key]=query.get(key)==='1'
+  }
+  if(id==='derivative'){
+   const fn=Number(query.get('fn'));
+   state.fn=[0,1,2].includes(fn)?fn:0;
+   if(state.fn!==1)state.reverse=false
+  }
+  for(const [key,initial] of Object.entries(defaults[id])){
+   if(typeof initial!=='number'||key==='fn'||!query.has(key))continue;
+   const v=Number(query.get(key));
+   if(!Number.isFinite(v))continue;
+   if(id==='roots'&&key==='a'){
+    if(state.advanced&&[-1,0,.25,1].includes(v))state.a=v
+   }else changeParam(key,v,false)
+  }
+ }
+ function connect(oldUrl,copy,openOld){
+  oldJump=openOld;
+  $('copy').onclick=()=>{
+   if(mode)return copy(oldUrl());
+   copy(linkFor('https://achoujulian.github.io/mathlens/',english?'en':'zh'));
+  };
+ }
+ function route(hash){
+  stopMotion();unfocus();
+  const next=hash==='basket-hard'?'basket':section(hash)<0?'derivative':hash;
+  id=next;mode=section(id);
+  if(mode===2)returnPlay=hash;else returnStudy=id;
+  current($('navStudy'),mode!==2);current($('navPlay'),mode===2);
+  $('navStudy').href='#'+returnStudy;$('navPlay').href='#'+returnPlay;
+  $('volume').hidden=!mode;
+  $('study').hidden=!!mode;$('classic').hidden=!mode;
+  label($('copy'),mode?T('复制实验链接','Copy experiment link'):T('复制当前图像链接','Copy graph link'));
+  for(const name of ['records','directory','linkBox'])if($(name).open)$(name).close();
+  if(mode){
+   $('classicMenu').innerHTML=categories[mode]+(mode===1?ic('down'):'');
+   $('classicMenu').disabled=mode===2;
+   return false;
+  }
+  document.title=topics[id]+' · MathLens';
+  for(const [k,v] of Object.entries({accent:'#315ee9',deep:'#234bc5',light:'#edf3ff'}))document.documentElement.style.setProperty('--'+k,v);
+  for(const k of groups[0])current($('go-'+k),k===id);
+  const nav=$('go-'+id).parentElement,link=$('go-'+id);
+  nav.scrollLeft+=link.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-link.clientWidth)/2;
+  const fresh=!memories[id];
+  state=memories[id]??={...defaults[id]};
+  if(fresh)loadShared();
+  $('topicTitle').textContent=categories[0]+' · '+topics[id];
+  if(pending!==null)positions[id]=pending;
+  build();openPage(pending===null?0:2,pending!==null);pending=null;
+  return true
+ }
+ // Coordinate system shared by the five lessons. Values and labels use the same model.
+const blue='#2858ed',orange='#ee6724',green='#07876e',gray='#8194b2',rose='#c23852';
+const lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+const pretty=(x,d=6)=>String(+x.toFixed(d)).replace('-','−');
+const signed=x=>x===0?'':(x>0?' + ':' − ')+pretty(Math.abs(x));
+const factor=x=>x===1?'':x===-1?'−':pretty(x);
+const linear=(m,b)=>m?factor(m)+'x'+signed(b):pretty(b);
+const round=(x,d=6)=>+x.toFixed(d);
+const cub=x=>x*x*x-3*x;
+const funcs=[
+ {eq:'x³ − 3x',f:cub,df:x=>3*x*x-3,prime:'3x² − 3',b:x=>-2*x*x*x},
+ {eq:'x²',f:x=>x*x,df:x=>2*x,prime:'2x',b:x=>-x*x},
+ {eq:'x³',f:x=>x*x*x,df:x=>3*x*x,prime:'3x²',b:x=>-2*x*x*x}
+];
+const defaults={
+ transform:{a:1,h:1,b:-1,base:true},
+ derivative:{x:1.5,fn:0,df:false,tri:false,reverse:false},
+ extrema:{a:1,df:true},roots:{m:1,a:1,advanced:false,lines:true},bound:{k:1.5,diff:false}
+};
+let state,zoom=1,grid=true,pointer=null,projection=null,expanded=false;
+const fig=$('figure');
+// The advanced cases use a ∈ {−1, 0, 1/4, 1}, so each critical height can be reached exactly.
+const critical=a=>2*a*Math.sqrt(a);
+function rootsAt(m,a=1){
+ const f=u=>u**3-3*a*u;
+ const solve=(left,right)=>{
+  const asc=f(left)<f(right);
+  for(let i=0;i<54;i++){
+   const mid=(left+right)/2,v=f(mid);
+   if(v===m)return mid;
+   if((v<m)===asc)left=mid;else right=mid;
+  }
+  return round((left+right)/2,10);
+ };
+ if(a<=0)return [solve(-3,3)];
+ const q=Math.sqrt(a),peak=critical(a);
+ // At the two turns a double root counts only once.
+ if(m===peak)return [-q,2*q];
+ if(m===-peak)return [-2*q,q];
+ return [m<peak?solve(-3,-q):null,Math.abs(m)<peak?solve(-q,q):null,m>-peak?solve(q,3):null].filter(x=>x!==null)
+}
+function draw(){
+ if(!state||mode)return;
+ const W=fig.clientWidth,H=fig.clientHeight;
+ if(!W||!H)return;
+ const {x,a,h,b,k,m,fn}=state,small=W<550;
+ const dims={
+  transform:[4.5,4.8,1],derivative:fn===1?[3.55,4.25,1.6]:fn===2?[3.35,4.3,0]:[3.3,3.55,0],
+  extrema:[3.3,4.65,0],roots:[3.25,3.95,0],bound:[4.45,6,2]
+ }[id];
+ if(id==='derivative'&&state.df){
+  const low=fn===1?-4.7:fn===2?-4.15:-3.7;
+  const high=Math.max(4.65,funcs[fn].df(x)+.95);
+  dims[1]=(high-low)/2;dims[2]=(high+low)/2;
+ }
+ const sx=W/(dims[0]*2)*zoom,sy=H/(dims[1]*2)*zoom;
+ const X=u=>W/2+sx*u,Y=v=>H/2-sy*(v-dims[2]);
+ const xAt=px=>(px-W/2)/sx,yAt=py=>(H/2-py)/sy+dims[2];
+ projection={xAt,yAt};
+ const ox=X(0),oy=Y(0),l=xAt(0),r=xAt(W);
+ const lines=[],tags=[],layers=[],points=[],captions=[];
+ const px=v=>+v.toFixed(2);
+ const segment=(x0,y0,x1,y1,color,width=1,dash='')=>'<path d="M'+px(x0)+' '+px(y0)+'L'+px(x1)+' '+px(y1)+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+ const line=(u,v,t,w,...args)=>layers.push(segment(X(u),Y(v),X(t),Y(w),...args));
+ const textSVG=(u,v,s,c,anchor='middle',fs=13,more='')=>'<text x="'+px(u)+'" y="'+px(v)+'" fill="'+c+'" font-size="'+fs+'" text-anchor="'+anchor+'" '+more+'>'+s+'</text>';
+ const halo='style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round"';
+ const axis='#74829a';
+ for(const hor of [true,false]){
+  const scale=hor?sx:sy;
+  const tick=scale<18?3:scale<34?2:scale>175?.5:1;
+  const subdivisions=scale*tick>=73?4:2;
+  const gap=tick/subdivisions;
+  const start=hor?l:yAt(H),end=hor?r:yAt(0);
+  for(let i=Math.ceil(start/gap);i<=Math.floor(end/gap);i++){
+   const val=i*gap,pos=hor?X(val):Y(val),main=i%subdivisions===0;
+   if(!i)continue;
+   const c=main?'#dae2f0':'#edf1f8';
+   if(grid)lines.push(hor?segment(pos,0,pos,H,c):segment(0,pos,W,pos,c));
+   if(!main)continue;
+   if(hor&&pos>12&&pos<W-24&&oy<H-10){
+    lines.push(segment(pos,oy,pos,oy+4,axis,1.1));
+    tags.push(textSVG(pos,Math.min(H-3,oy+19),pretty(val),'#53627a','middle',small?12:13,halo));
+   }else if(!hor&&pos>18&&pos<H-9){
+    lines.push(segment(ox-4,pos,ox,pos,axis,1.1));
+    tags.push(textSVG(ox-9,pos+4,pretty(val),'#53627a','end',small?12:13,halo));
+   }
+  }
+ }
+ lines.push(segment(0,oy,W-6,oy,axis,1.35),segment(ox,H,ox,6,axis,1.35),
+  '<path d="M'+(W-12)+' '+(oy-4)+'l8 4 -8 4M'+(ox-4)+' 12l4 -8 4 8" stroke="'+axis+'" stroke-width="1.4" fill="none"/>');
+ tags.push(textSVG(ox-9,oy+18,'0','#53627a','end',13,halo),
+  textSVG(W-15,oy-10,'x','#32435b','middle',17,halo+' font-family="Georgia,serif" font-style="italic"'),
+  textSVG(ox+15,19,'y','#32435b','middle',17,halo+' font-family="Georgia,serif" font-style="italic"'));
+ function graph(f,c=blue,dash='',start=l,end=r,width=3.25){
+  let path='',lo=Math.max(l,start),hi=Math.min(r,end);
+  if(hi<=lo)return;
+  const steps=Math.ceil((hi-lo)*sx/1.8);
+  for(let i=0;i<=steps;i++){
+   const u=lo+(hi-lo)*i/steps;
+   path+=(i?'L':'M')+px(X(u))+' '+px(Y(f(u)));
+  }
+  layers.push('<path d="'+path+'" stroke="'+c+'" stroke-width="'+width+'" fill="none" stroke-dasharray="'+dash+'" stroke-linecap="round" stroke-linejoin="round"/>');
+ }
+ function lossArea(lo,hi,top,bot,color){
+  const pts=[];
+  for(let i=0;i<=120;i++){const p=lo+(hi-lo)*i/120;pts.push(px(X(p))+','+px(Y(top(p))))}
+  for(let i=120;i>=0;i--){const p=lo+(hi-lo)*i/120;pts.push(px(X(p))+','+px(Y(bot(p))))}
+  layers.push('<polygon points="'+pts.join(' ')+'" fill="'+color+'" fill-opacity=".13"/>')
+ }
+ function dot(u,v,c,grab=false){
+  const cx=X(u),cy=Y(v);
+  const circle=(size,fill,more)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+size+'" fill="'+fill+'" '+more+'/>';
+  if(grab)points.push(circle(17,c,'opacity=".14"'));
+  points.push(circle(grab?8:6,c,'stroke="#fff" stroke-width="2.6"'));
+  if(grab)points.push(circle(23,'transparent','class="dragHandle"'))
+ }
+ function callout(u,v,s,c,dir=1,dy=-30){
+  const width=(small?7:7.9)*s.length+16;
+  const cx=lim(X(u)+(width/2+12)*dir,width/2+5,W-5-width/2);
+  let cy=Y(v)+dy;
+  if(cy<17||cy>H-17)cy=Y(v)-dy;
+  if(X(u)<0||X(u)>W||Y(v)<0||Y(v)>H)return;
+  captions.push('<g><rect x="'+(cx-width/2)+'" y="'+(cy-14)+'" width="'+width+'" height="28" rx="7" fill="#fff" stroke="'+c+'" stroke-opacity=".32"/>'+
+   textSVG(cx,cy+5,s,c,'middle',small?13:14,'font-weight="650"')+'</g>')
+ }
+ const guide=(u,v)=>{line(u,0,u,v,'#94a4bf',1.4,'5 5');line(0,v,u,v,'#94a4bf',1.4,'5 5')};
+ if(id==='derivative'){
+  const model=funcs[fn],slope=model.df(x),y=model.f(x);
+  guide(x,y);
+  if(state.df){graph(model.df,green,'7 6',l,r,2.35);dot(x,slope,green);line(x,y,x,slope,green,1.2,'4 5')}
+  if(state.tri){
+   const t=[1,-1,.5,-.5,.25,-.25,.125,-.125].find(d=>X(x+d)>23&&X(x+d)<W-23&&Y(y+slope*d)>17&&Y(y+slope*d)<H-17)??(x>0?-.25:.25);
+   const z=x+t,w=y+t*slope;
+   layers.push('<polygon points="'+X(x)+','+Y(y)+' '+X(z)+','+Y(y)+' '+X(z)+','+Y(w)+'" fill="'+orange+'" fill-opacity=".13"/>');
+   line(x,y,z,y,orange,1.65,'5 3');line(z,y,z,w,orange,1.65,'5 3');
+   captions.push(textSVG((X(x)+X(z))/2,Y(y)+(w>y?18:-8),'Δx','#b14b17','middle',13,halo));
+   if(Math.abs(Y(y)-Y(w))>7)captions.push(textSVG(X(z)+14*Math.sign(t),(Y(y)+Y(w))/2+4,'Δy','#b14b17','middle',13,halo));
+   $('gesture').textContent='Δx = '+pretty(t)+(small?' · ':'　　')+'Δy = '+pretty(w-y)+(small?'':'　　k = Δy / Δx = '+pretty(slope));
+  }
+  graph(model.f);line(l,y+slope*(l-x),r,y+slope*(r-x),orange,2.7);
+  dot(x,y,blue,true);
+  const orient=x>0?-1:1;
+  const coords='P ('+pretty(x)+', '+pretty(y)+')';
+  if(small||state.tri){
+   captions.push(textSVG(X(x)+orient*15,Y(y)+(orient*slope>0?21:-13),'P',blue,'middle',15,halo+' font-weight="700"'))
+  }else callout(x,y,coords,blue,orient,orient*slope>0?32:-32);
+  if(!state.tri)$('gesture').textContent=small?T('拖动 ','Drag ')+coords:T('左右拖动点 P，观察切线斜率的变化','Drag P along the curve to change the slope');
+ }else if(id==='transform'){
+  if(state.base)graph(u=>u*u,gray,'6 5',l,r,2.3);
+  if(a)line(h,yAt(H),h,yAt(0),orange,1.7,'6 6');
+  graph(u=>a*(u-h)**2+b);dot(h,b,blue,true);callout(h,b,'('+pretty(h)+', '+pretty(b)+')',blue,h>0?-1:1,a>=0?32:-32);
+ }else if(id==='extrema'){
+  const f=u=>u**3-3*a*u,df=u=>3*u*u-3*a;
+  if(state.df)graph(df,green,'7 5',l,r,2.45);
+  graph(f);
+  if(a>=0){
+   const q=Math.sqrt(a);
+   for(const u of (a?[ -q,q ]:[0])){
+    const v=f(u);
+    line(u,v,u,0,gray,1.5,'5 4');
+    line(u-.46,v,u+.46,v,orange,2.3);
+    if(state.df)dot(u,0,green);
+    dot(u,v,blue);callout(u,v,'('+pretty(u,2)+', '+pretty(v,2)+')',blue,u>0?1:-1,u>0?29:-29);
+   }
+  }
+ }else if(id==='roots'){
+  const xs=rootsAt(m,a);
+  if(state.lines&&a>0)for(const level of [-critical(a),critical(a)]){
+   line(l,level,r,level,gray,1.4,'5 6');
+   dot(-Math.sign(level)*Math.sqrt(a),level,gray);
+  }
+  graph(u=>u**3-3*a*u);line(l,m,r,m,orange,2.5);
+  for(const [i,u] of xs.entries()){
+   if(m)line(u,m,u,0,gray,1.35,'4 4');
+   dot(u,m,blue);
+   captions.push(textSVG(X(u),Y(m)+(m>2.9||i%2?24:-14),'ABC'[i],blue,'middle',15,halo+' font-weight="700"'));
+  }
+  dot(xAt(32),m,orange,true);
+ }else{
+  const z=k/2,lo=z*z,hi=2*lo-1,f=u=>u*u-(state.diff?k*u-1:0),g=u=>state.diff?0:k*u-1;
+  if(lo>1)lossArea(z-Math.sqrt(lo-1),z+Math.sqrt(lo-1),g,f,rose);
+  graph(f);line(l,g(l),r,g(r),orange,2.45);
+  line(z,f(z),z,g(z),lo>1?rose:green,3.4,'4 2');
+  dot(z,g(z),orange);dot(z,f(z),blue,true);
+  callout(z,f(z),'x = '+pretty(z),blue,z>0?-1:1,lo>1?32:-32);
+ }
+ fig.innerHTML=lines.join('')+tags.join('')+layers.join('')+points.join('')+captions.join('');
+ fig.setAttribute('aria-label',Array.from($('keys').children,el=>el.textContent).join(' · ')+' · '+$('readings').innerText);
+}
+const resize=new ResizeObserver(()=>{if(!mode)draw()});resize.observe(fig);
+function rezoom(amount){
+ zoom=lim(round(amount,2),.6,1.6);
+ $('zoomIn').disabled=zoom>=1.6;$('zoomOut').disabled=zoom<=.6;
+ draw();
+}
+$('zoomIn').onclick=()=>rezoom(zoom+.2);$('zoomOut').onclick=()=>rezoom(zoom-.2);
+$('homePlot').onclick=()=>rezoom(1);
+$('gridLines').onclick=()=>{grid=!grid;$('gridLines').setAttribute('aria-pressed',String(grid));draw()};
+function focusPlot(on){
+ expanded=on;
+ $('workspace').classList.toggle('enlarged',on);
+ document.body.classList.toggle('locked',on);
+ label($('expand'),on?T('退出放大','Close large view'):T('放大图像','Expand graph'));
+ $('expand').innerHTML=ic(on?'shrink':'full');
+ for(const target of [document.querySelector('header'),...$('study').children])if(target.id!=='workspace')target.inert=on;
+ draw()
+}
+function unfocus(){pointer=null;if(expanded)focusPlot(false)}
+$('expand').onclick=()=>focusPlot(!expanded);
+document.addEventListener('keydown',e=>{if(expanded&&e.key==='Escape')unfocus()});
+fig.onpointerdown=e=>{
+ if(e.button!==0||pointer!==null||!projection)return;
+ const box=fig.getBoundingClientRect();
+ if(id==='extrema'||(!e.target.closest('.dragHandle')&&e.pointerType==='touch'&&id!=='roots'))return;
+ stopMotion();pointer=e.pointerId;fig.setPointerCapture(pointer);movePoint(e,box)
+};
+fig.onpointermove=e=>{if(pointer===e.pointerId)movePoint(e,fig.getBoundingClientRect())};
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])fig.addEventListener(ev,e=>{if(e.pointerId===pointer)pointer=null});
+function movePoint(e,rect){
+ const u=projection.xAt(e.clientX-rect.left),v=projection.yAt(e.clientY-rect.top);
+ if(id==='derivative')changeParam('x',u);
+ if(id==='transform'){changeParam('h',u,false);changeParam('b',v)}
+ if(id==='roots')changeParam('m',v);
+ if(id==='bound')changeParam('k',2*u);
+}
+
+
+ // Interactive controls and exact readouts.
+let animation=0;
+const parameters={
+ a:[-2,2,.1],h:[-2,2,.1],b:[-2,2,.1],x:[-2,2,.05],m:[-3,3,.05],k:[-3.5,3.5,.1]
+};
+function spec(p){
+ if(p==='x'&&state.fn===2)return [-1.5,1.5,.05];
+ if(p==='a'&&id==='extrema')return [-1.5,1.5,.05];
+ if(p==='s')return [-4,4,.1];
+ return parameters[p]
+}
+function changeParam(p,x,refresh=true){
+ const [lo,hi,tick]=spec(p),v=round(lim(Math.round(x/tick)*tick,lo,hi));
+ if(p==='s')state.x=v/2;else state[p]=v;
+ if(refresh)update();
+}
+function slider(p,name,letter){
+ const [lo,hi,tick]=spec(p);
+ return `<div class="sliderBox"><div class="row"><label for="param-${p}">${name} ${math(letter)}</label>
+  <div class="stepper"><button data-adjust="-1" aria-label="${T('减小','Decrease')} ${letter}">${ic('minus')}</button>
+  <input type="text" inputmode="text" data-exact="${p}" aria-label="${name} ${letter}" autocomplete="off">
+  <button data-adjust="1" aria-label="${T('增大','Increase')} ${letter}">${ic('plus')}</button></div></div>
+  <input type="range" id="param-${p}" data-param="${p}" min="${lo}" max="${hi}" step="${tick}">
+  <div class="scale"><span>${pretty(lo)}</span><span>0</span><span>${pretty(hi)}</span></div></div>`
+}
+const toggle=(p,title)=>'<button class="flip" data-switch="'+p+'" role="switch" aria-checked="'+!!state[p]+'"><span>'+title+'</span><i></i></button>';
+const shortcuts=(p,values)=>'<div class="shortcuts">'+values.map(n=>'<button data-set="'+p+'" data-v="'+n+'">'+pretty(n)+'</button>').join('')+'</div>';
+const equation=eq=>'<div class="headlineEq">'+math(eq)+'</div>';
+const formulaPicker=()=>'<div class="picker">'+math('f(x) = '+funcs[state.fn].eq)+ic('down')+'<select id="selectFn" aria-label="'+T('切换函数','Select function')+'">'+funcs.map((m,i)=>'<option '+(i===state.fn?'selected':'')+' value="'+i+'">f(x) = '+m.eq+'</option>').join('')+'</select></div>';
+const labelSwatch=(c,label,dash=false)=>'<span><i style="border-color:'+c+';border-top-style:'+(dash?'dashed':'solid')+'"></i>'+label+'</span>';
+function build(){
+ stopMotion();pointer=null;
+ const {reverse,fn}=state;
+ const controls=$('controls');
+ $('workspace').dataset.lesson=id;
+ $('gridLines').setAttribute('aria-pressed',String(grid));
+ let content='',gesture='',change='x';
+ const info='<div id="readings"></div>';
+ const toggles=(...a)=>'<div class="toggles">'+a.join('')+'</div>';
+ if(id==='derivative'){
+  content=formulaPicker()+(reverse?slider('s',T('切线斜率','Slope'),'k'):slider('x',T('切点横坐标','Contact point'),'x₀'))+info+
+   toggles(toggle('df',T('显示导函数','Show derivative')+' '+math('f ′(x)')),toggle('tri',T('显示斜率三角形','Slope triangle')),fn===1?toggle('reverse',T('给定斜率，反求切点','Set slope to find point')):'');
+  gesture=T('左右拖动点 P，观察切线斜率的变化','Drag P along the curve to change the slope');
+ }else if(id==='transform'){
+  content=equation('f(x) = a(x − h)² + b')+slider('a',T('开口与伸缩','Scale'),'a')+slider('h',T('水平平移','Horizontal shift'),'h')+slider('b',T('竖直平移','Vertical shift'),'b')+info+toggles(toggle('base',T('对照原图像','Compare with')+' '+math('y = x²')));
+  gesture=T('拖动蓝点，改变水平和竖直平移量','Drag the blue point to translate the graph');change='h';
+ }else if(id==='extrema'){
+  content=equation('f(x) = x³ − 3ax')+slider('a',T('参数','Parameter'),'a')+shortcuts('a',[-1,0,.5,1,1.5])+info+toggles(toggle('df',T('显示导函数','Show derivative')+' '+math('f ′(x)')));
+  gesture=T('调节 a，比较导函数零点与原函数的极值点','Vary a to compare stationary points and extrema');change='a';
+ }else if(id==='roots'){
+  const h=state.a>0?critical(state.a):1;
+  const advanced=state.advanced;
+  content=equation(advanced?'x³ − 3ax = m':'x³ − 3x = m')+
+   (advanced?'<div class="shape"><b>'+T('曲线参数','Curve parameter')+' '+math('a')+'</b>'+shortcuts('a',[-1,0,.25,1])+'</div>':'')+
+   slider('m',T('水平线高度','Line height'),'m')+shortcuts('m',[-3,-h,0,h,3])+info+
+   toggles(state.a>0?toggle('lines',T('标出两个临界高度','Mark critical levels')):'',toggle('advanced',T('进阶 · 同时改变参数 a','Advanced · vary a as well')));
+  gesture=T('上下拖动橙色水平线，数一数交点','Drag the orange line vertically and count intersections');change='m';
+ }else{
+  content=equation('x² ≥ kx − 1')+slider('k',T('直线斜率','Line slope'),'k')+shortcuts('k',[-3,-2,0,2,3])+info+toggles(toggle('diff',T('切换到差函数图像','Graph the difference')));
+  gesture=T('左右拖动蓝点，观察两图像的最小纵向差','Drag the blue point to inspect the minimum signed difference');change='k';
+ }
+ $('gesture').textContent=gesture;
+ controls.innerHTML=content+'<div class="motion"><button id="animatePlot"></button><button id="restorePlot">'+ic('reset')+T('重置','Reset')+'</button></div>';
+ controls.querySelectorAll('.sliderBox').forEach(box=>{
+  const range=box.querySelector('input[type=range]'),field=box.querySelector('input[type=text]'),p=range.dataset.param;
+  const value=()=>p==='s'?2*state.x:state[p];
+  range.oninput=()=>{stopMotion();changeParam(p,+range.value)};
+  field.onfocus=()=>{stopMotion();field.select()};
+  field.onchange=()=>{
+   const v=Number(field.value.trim().replace('−','-').replace(',','.'));
+   changeParam(p,field.value.trim()&&Number.isFinite(v)?v:value())
+  };
+  field.onkeydown=e=>{if(e.key==='Enter')field.blur();if(e.key==='Escape'){field.value=value();field.blur()}};
+  box.querySelectorAll('[data-adjust]').forEach(btn=>btn.onclick=()=>{stopMotion();changeParam(p,value()+Number(btn.dataset.adjust)*spec(p)[2])})
+ });
+ controls.querySelectorAll('[data-switch]').forEach(btn=>btn.onclick=()=>{
+  const p=btn.dataset.switch;state[p]=!state[p];btn.setAttribute('aria-checked',String(state[p]));
+  if(p==='advanced'){state.a=1;build();$('controls').querySelector('[data-switch="advanced"]').focus({preventScroll:true});openPage(tab);return}
+  if(p==='reverse'){build();controls.querySelector('[data-switch="reverse"]').focus({preventScroll:true})}else update()
+ });
+ controls.querySelectorAll('[data-set]').forEach(btn=>btn.onclick=()=>{stopMotion();
+  if(id==='roots'&&btn.dataset.set==='a'){
+   state.a=+btn.dataset.v;build();
+   controls.querySelector('[data-set="a"][aria-pressed="true"]').focus({preventScroll:true})
+  }else changeParam(btn.dataset.set,+btn.dataset.v)});
+ if($('selectFn'))$('selectFn').onchange=e=>{
+  state.fn=+e.target.value;state.reverse=false;
+  state.x=lim(state.x,spec('x')[0],spec('x')[1]);zoom=1;build();$('selectFn').focus({preventScroll:true});openPage(tab)
+ };
+ $('animatePlot').onclick=()=>animateParam(change);
+ $('restorePlot').onclick=()=>{Object.assign(state,defaults[id]);zoom=1;grid=true;build();openPage(tab)};
+ motionLabel();zoom=1;rezoom(1);update()
+}
+function motionLabel(){
+ const btn=$('animatePlot');if(btn)btn.innerHTML=animation?ic('pause')+T('暂停','Pause'):ic('play')+T('自动演示','Animate');
+}
+function stopMotion(){if(animation){cancelAnimationFrame(animation);animation=0;motionLabel()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion()});
+function animateParam(p){
+ if(animation)return stopMotion();
+ const [lo,hi,step]=spec(p),start=state[p],t0=performance.now(),d=hi-lo;
+ let prev=-1;
+ function loop(t){
+  const time=(t-t0)/14000;
+  if(time>=1){changeParam(p,start);stopMotion();return}
+  const z=((hi-start)+time*2*d)%(2*d);
+  const value=hi-Math.min(z,2*d-z),n=Math.round(value/step);
+  if(n!==prev){prev=n;changeParam(p,value)}
+  animation=requestAnimationFrame(loop)
+ }
+ animation=requestAnimationFrame(loop);motionLabel()
+}
+function update(){
+ const {a,b,h,fn,x,df,m,k,diff}=state;
+ for(const range of $('controls').querySelectorAll('[data-param]')){
+  const p=range.dataset.param,v=p==='s'?round(x*2):state[p],box=range.parentElement;
+  range.value=v;range.style.setProperty('--p',100*(v-range.min)/(range.max-range.min)+'%');
+  box.querySelector('[data-exact]').value=v;
+  const buttons=box.querySelectorAll('button');buttons[0].disabled=v<=+range.min;buttons[1].disabled=v>=+range.max;
+ }
+ for(const btn of $('controls').querySelectorAll('[data-set]'))btn.setAttribute('aria-pressed',String(+btn.dataset.v===state[btn.dataset.set]));
+ const reading=(label,v,cls='')=>'<div class="datum '+cls+'"><span>'+label+'</span><strong>'+v+'</strong></div>';
+ const tip=(s,cls='')=>'<div class="insight '+cls+'">'+ic('tip')+'<span>'+s+'</span></div>';
+ let keys='',info='';
+ const fKey=labelSwatch(blue,T('原函数','Function')+' '+math('f(x)')),dKey=labelSwatch(green,T('导函数','Derivative')+' '+math('f ′(x)'),true);
+ if(id==='derivative'){
+  const F=funcs[fn],s=round(F.df(x)),b0=round(F.b(x));
+  keys=fKey+labelSwatch(orange,T('切线','Tangent'))+(df?dKey:'');
+  const behavior=s>0?T('该点附近递增','Increasing nearby'):s<0?T('该点附近递减','Decreasing nearby'):fn===2?T('水平拐点','Stationary inflection'):fn===0&&x===-1?T('极大值点','Local maximum'):T('极小值点','Local minimum');
+  info=reading(T('切线斜率','Slope')+'<small class="localSign">'+behavior+'</small>',math('k = f ′('+pretty(x)+') = <em>'+pretty(s)+'</em>'),'mainValue')+
+   reading(T('切线方程','Tangent line'),math('y = '+linear(s,b0)),'tangentValue');
+  if(state.reverse)info+=reading(T('切点横坐标','Contact point'),math('x₀ = '+pretty(x)));
+ }else if(id==='transform'){
+  const formula=a?factor(a)+(h?'(x'+signed(-h)+')²':'x²')+signed(b):pretty(b);
+  keys=labelSwatch(blue,math('y = '+formula))+(state.base?labelSwatch(gray,'y = x²',true):'')+(a?labelSwatch(orange,T('对称轴','Axis'),true):'');
+  info=reading(!a?T('常函数','Constant'):a>0?T('最低点','Minimum'):T('最高点','Maximum'),math(a?'('+pretty(h)+', '+pretty(b)+')':'y = '+pretty(b)));
+ }else if(id==='extrema'){
+  keys=fKey+(df?dKey:'')+(a>=0?labelSwatch(orange,T('水平切线','Tangent')):'');
+  const v=pretty(2*Math.abs(a)**1.5,3);
+  info=reading(T('导函数','Derivative'),math('f ′(x) = 3x²'+signed(round(-3*a))))+
+   reading(T('极值点个数','Extrema'),a>0?'2':'0')+
+   (a>0?tip(T('在 −√a 与 √a 之间递减，两侧递增。极大值约为 '+v+'，极小值约为 −'+v+'。','Decreases between −√a and √a, increases outside. Local maximum ≈ '+v+', minimum ≈ −'+v+'.')):tip(a===0?T('x = 0 处切线水平，但导数左右都为正。函数始终递增。','The tangent at 0 is horizontal, but the derivative stays positive on both sides.'):T('导数处处为正，原函数在整个实数轴上递增。','The derivative is positive everywhere. The function is strictly increasing.')));
+ }else if(id==='roots'){
+  const xs=rootsAt(m,a),t=Math.abs(m),peak=a>0?critical(a):0;
+  const shape=a===0?'x³':'x³'+signed(-3*a)+'x';
+  keys=labelSwatch(blue,math('y = '+shape))+labelSwatch(orange,math('y = '+pretty(m)));
+  info=reading(T('不同实根个数','Distinct roots'),'<em>'+xs.length+'</em>')+
+   reading(T('横坐标（约）','Approx. x'),math(xs.map(z=>pretty(z,3)).join(', ')))+
+   tip(a<=0?T(a===0?'x³ 在原点的切线水平，却始终递增。任意高度都只有一个交点。':'导数恒正，曲线严格递增。每条水平线都只与曲线相交一次。',a===0?'The tangent at zero is horizontal, but x³ is strictly increasing. Each height gives just one root.':'The derivative is positive everywhere. Every horizontal line crosses the curve exactly once.'):t===peak?T('切点对应一个二重根，只算一个不同实根。另有一个交点。','A double root counts once. There is one other intersection.'):t<peak?T('高度在 −'+pretty(peak)+' 和 '+pretty(peak)+' 之间，三个单调区间各有一个交点。','Between −'+pretty(peak)+' and '+pretty(peak)+', each monotone branch contributes one root.'):T('水平线越过极值高度，只剩最外侧一支与它相交。','Past the critical levels, only one outer branch meets the line.'));
+ }else{
+  const gap=round(1-k*k/4);
+  keys=labelSwatch(blue,math(diff?'y = x²'+signed(-k)+(k?'x':'')+' + 1':'y = x²'))+labelSwatch(orange,math(diff?'y = 0':'y = '+linear(k,-1)));
+  info=reading(T('最小差值','Minimum gap'),math(pretty(gap)))+reading(T('对所有实数 x','For all real x'),gap<0?T('不成立','False'):T('成立','True'),gap<0?'bad':'good')+
+   tip(gap===0?T('两图像在 x = '+pretty(k/2)+' 处相切，等号可以取到。','The curves touch at x = '+pretty(k/2)+'. Equality is attained.'):gap<0?T('取 x = '+pretty(k/2)+'，差值为负。红色区域给出了不等式失效的区间。','At x = '+pretty(k/2)+' the difference is negative. The red region shows where the inequality fails.'):T('最小差值也大于零，蓝线始终在橙线上方。','Even the minimum gap is positive. Blue stays above orange.'));
+ }
+ if($('keys').innerHTML!==keys)$('keys').innerHTML=keys;
+ $('readings').innerHTML=info;
+ draw()
+}
+
+
+ // Each lesson connects a graphical conjecture to a derivation, a worked problem and a new case.
+const frac=(n,d)=>'<span class="fraction"><span>'+n+'</span><span>'+d+'</span></span>';
+const secant=frac('f(a + h) − f(a)','h');
+const proofs={
+ transform:()=>[
+  T('为什么减去 h，图像反而向右移？','Why does subtracting h move the graph right when h > 0?'),
+  T('先盯住一个点。原来的抛物线在输入 0 时到达最低点。把输入换成 x − h，要让它仍等于 0，就得让 x = h。','Track one point. The original parabola reaches its minimum at input 0. With input x − h, the same input now occurs at x = h.'),
+  T('更一般地，原图上横坐标为 t 的点，在新图中横坐标为 t + h，纵坐标先乘 a，再加 b。','More generally, a point whose original input was t now has x = t + h. Its height is multiplied by a, then shifted by b.'),
+  ['x − h = t','f(t + h) = at² + b'],
+  T('a < 0 时开口向下，顶点变成最高点。a = 0 时图像是一条水平线，没有唯一顶点。','When a < 0, the vertex is a maximum. At a = 0, the graph is horizontal and there is no unique vertex.'),
+  T('把 a 调成 −1，试着将最高点移到 (−2, 1)。','Set a to −1. Can you put the maximum at (−2, 1)?')
+ ],
+ derivative:()=>{
+  const d=state.fn;
+  const diff=['3a² − 3 + 3ah + h²','2a + h','3a² + 3ah + h²'][d];
+  const limit=['3a² − 3','2a','3a²'][d];
+  return [
+   T('导数为什么是切线的斜率？','Why does the derivative give the tangent slope?'),
+   T('固定曲线上的点 P，横坐标记作 a。再向右或向左走 h，找到曲线上的另一个点 Q。用 Q 的高度减去 P 的高度，再除以横坐标之差 h，就得到割线 PQ 的斜率。','Fix P on the curve at x = a. Move by a signed distance h along the x-axis to find Q on the curve. The change in height divided by h is the slope of the secant through P and Q.'),
+   T('让 Q 从两侧靠近 P。如果割线斜率趋向同一个有限值，这个值就定义为 f ′(a)，也是切线的斜率。','Let Q approach P from each side. If the slopes approach the same finite value, that limit defines f ′(a), the tangent slope.'),
+   ['f(x) = '+funcs[d].eq,'k = '+secant+' = '+diff,'h → 0,　f ′(a) = '+limit],
+   T('上面先用 h ≠ 0 约去公因子 h，再取极限。直接代入 h = 0 会得到没有定义的 0/0。','Cancel the common factor h while it is nonzero, then take the limit. Substituting h = 0 into the original quotient gives an undefined 0/0.'),
+   T('打开「显示导函数」。绿线上对应点的高度，正好是橙色切线的斜率。','Show the derivative. The height of its green point is the slope of the orange tangent.')
+  ]
+ },
+ extrema:()=>[
+  T('切线水平，一定出现极值吗？','Does a horizontal tangent guarantee an extremum?'),
+  T('看导数在零点两侧的符号。由正变负，函数先增后减，中间是极大值点。由负变正，则是极小值点。','Read the sign of the derivative on both sides. A change from positive to negative gives a local maximum. Negative to positive gives a local minimum.'),
+  T('当 a > 0 时，x² 在两根之间小于 a，所以导数为负。两根外侧导数为正。依次得到增、减、增三段。','For a > 0, x² is less than a between the two roots, making the derivative negative there. Outside, it is positive. Thus the curve rises, falls, then rises.'),
+  ['f ′(x) = 3(x² − a)','a > 0,　x₁ = −√a,　x₂ = √a','f(−√a) = 2a√a,　f(√a) = −2a√a'],
+  T('a = 0 是反例。此时 f(x) = x³，在 0 处导数为零，左右两侧却都在递增。','Try a = 0. The derivative of x³ vanishes at 0, but the curve is increasing on both sides.'),
+  T('把 a 从 1 降到 0，再降到 −1，观察绿色曲线与横轴的交点。','Move a from 1 to 0 to −1 and watch where the green curve meets the x-axis.')
+ ],
+ roots:()=>state.advanced?[
+  T('改变曲线以后，三个不同实根的条件还成立吗？','What if the shape of the cubic changes too?'),
+  T('先判断曲线有没有两个极值。a ≤ 0 时，导数总是非负，且至多只在一个点取零。整条曲线严格递增，从负无穷延伸到正无穷，任意水平线都只与它相交一次。','Check whether the curve has two turns. For a ≤ 0, the derivative is nonnegative, vanishing at most at one point. The cubic rises strictly from negative to positive infinity, so every level meets it exactly once.'),
+  T('a > 0 时，在 x = −√a 和 x = √a 处分别取得极大值和极小值。把这两个横坐标代回原函数，得到两个临界高度。','For a > 0 the local maximum and minimum occur at −√a and √a. Substitute both inputs into the cubic to get the two boundary heights.'),
+  ['f ′(x) = 3(x² − a)','f(−√a) = 2a√a,　f(√a) = −2a√a','a > 0,　|m| < 2a√a　⇔　m² < 4a³'],
+  T('仅当 m² < 4a³ 时有三个不同实根。等号成立且 a > 0 时有两个。若 a = m = 0，三根重合，只有一个不同实根。其余情形也只有一个。','There are three distinct roots exactly when m² < 4a³. Equality with a > 0 gives two. At a = m = 0 there is just one triple root. All remaining cases have one real root.'),
+  T('固定 m = 0.25，把 a 从 1 换成 0.25，再换成 0。依次能看到几次相交？','Fix m = 0.25. Change a from 1 to 0.25 and then to 0. How many intersections do you see?')
+ ]:[
+  T('不解三次方程，怎么知道有几个根？','How can you count roots without solving a cubic?'),
+  T('把等式左边画成曲线，右边画成水平线。交点的横坐标同时满足两边，所以每个不同的交点对应一个不同的实根。','Plot the left side as a curve and the right side as a horizontal line. Each intersection gives one distinct real root through its x-coordinate.'),
+  T('对 f(x) = x³ − 3x 求导可知，在 −1 和 1 处分出三段严格单调的曲线。每段连续，因此高度在该段的值域内时恰有一个交点。公共端点只算一次。','For f(x) = x³ − 3x the stationary points split the graph into three strictly monotone branches. Continuity gives one intersection on each branch whose range contains m. Count shared endpoints only once.'),
+  ['f ′(x) = 3(x − 1)(x + 1)','f(−1) = 2,　f(1) = −2','|m| < 2　⇒　3　　|m| = 2　⇒　2','|m| > 2　⇒　1'],
+  T('当 m = 2 时，方程可写成 (x + 1)²(x − 2) = 0。−1 是二重根，仍只有 −1 和 2 两个不同的解。','At m = 2 the equation becomes (x + 1)²(x − 2) = 0. The double root −1 counts once, so the only distinct solutions are −1 and 2.'),
+  T('先猜 m = −2 时有几个根，再拖动水平线验证。','Predict the count for m = −2 before moving the line.')
+ ],
+ bound:()=>[
+  T('怎样用一个点检验所有实数？','How can a single point settle an inequality for every x?'),
+  T('把两边相减。要让抛物线处处不低于直线，就要让同一横坐标下的纵坐标差始终非负。只需找到差值最小的地方。','Subtract the two sides. The parabola lies on or above the line exactly when their vertical difference is everywhere nonnegative. Find the smallest such difference.'),
+  T('配方后，平方项最小为 0，在 x = k/2 处取到。这个点属于实数域，所以最小值非负是原不等式恒成立的充要条件。','Complete the square. Its minimum of zero occurs at x = k/2, which is in the domain. A nonnegative minimum is therefore both necessary and sufficient.'),
+  ['g(x) = x² − kx + 1','g(x) = (x − k/2)² + 1 − k²/4','1 − k²/4 ≥ 0　⇔　−2 ≤ k ≤ 2'],
+  T('若题目把 ≥ 换成 >，两个相切的边界都要去掉。若限制 x 的范围，还要检查顶点是否在范围内。','With a strict inequality, both tangencies must be excluded. On a restricted domain, first check whether the vertex is allowed.'),
+  T('把 k 调到 2 和 2.1，切换到差函数图像观察最低点。','Try k = 2 and 2.1 on the difference graph. Watch the minimum.')
+ ]
+};
+const examples={
+ transform:[
+  T('开口向下的抛物线顶点为 (2, 3)，且经过 (0, −5)。求解析式。','A downward parabola has vertex (2, 3) and passes through (0, −5). Find its equation.'),
+  [T('先用顶点消去两个未知数','Use the vertex'),T('顶点给出 h = 2，b = 3，只剩下系数 a。','The vertex fixes h = 2 and b = 3. Only a is unknown.'),'f(x) = a(x − 2)² + 3'],
+  [T('代入已知点','Use the given point'),T('代入 x = 0，得到 4a + 3 = −5，解得 a = −2，符合开口向下的条件。','At x = 0, 4a + 3 = −5, so a = −2. Its sign agrees with the downward opening.'),'f(x) = −2(x − 2)² + 3'],
+  [T('反向验证','Verify the result'),T('展开得 −2x² + 8x − 5。对称轴为 x = 2，代入得到最大值 3。','The expanded form is −2x² + 8x − 5. The axis is x = 2, where the maximum is 3.')]
+ ],
+ derivative:[
+  T('过点 A(1, −3) 作曲线 y = x² 的切线，求所有切线方程。','Find every tangent to y = x² through A(1, −3).'),
+  [T('先判断给定点是不是切点','Is A on the curve?'),T('当 x = 1 时，曲线上的点是 (1, 1)。A 在曲线外。设真正的切点为 P(t, t²)，切线斜率为 2t。','At x = 1 the parabola is at (1, 1). A lies off the curve. Write the point of tangency as P(t, t²), with slope 2t.'),'y − t² = 2t(x − t)'],
+  [T('用“经过 A”确定切点','Impose the point condition'),T('把 A 代入切线方程，得到 −3 = 2t − t²。移项后分解。','Substitute A to obtain −3 = 2t − t². Rearrange and factor.'),'(t − 3)(t + 1) = 0'],
+  [T('写出两条切线并验算','Write and check both lines'),T('t = 3 或 −1。两条直线在 x = 1 处都取值 −3，斜率分别等于相应切点处的导数。','The contacts are at t = 3 and −1. Both lines give −3 at x = 1, with the required slopes.'),'y = 6x − 9　'+T('或','or')+'　y = −2x − 1']
+ ],
+ extrema:[
+  T('求 f(x) = x³ − 3x 在 [−2, 3] 上的最大值和最小值。','Find the absolute extrema of x³ − 3x on [−2, 3].'),
+  [T('找出区间内部的候选点','Find interior candidates'),T('多项式处处可导。令导数为零，得 x = −1 或 1，都在给定区间内部。','This polynomial is differentiable throughout. The derivative vanishes at −1 and 1, both inside the interval.'),'f ′(x) = 3(x − 1)(x + 1)'],
+  [T('把端点也放进来','Include the endpoints'),T('比较两个驻点与两个端点。只看局部极值会漏掉右端点。','Compare both stationary points and both endpoints. Looking only at local extrema would miss the right endpoint.'),'f(−2) = −2,　f(−1) = 2,　f(1) = −2,　f(3) = 18'],
+  [T('给出最值和取值位置','Report values and locations'),T('最大值为 18，在 x = 3 时取得。最小值为 −2，在 x = −2 或 1 时取得。','The maximum is 18 at x = 3. The minimum is −2 at x = −2 and 1.')]
+ ],
+ roots:[
+  T('方程 x³ − 3x + a = 1 有三个不同的实根。求 a 的取值范围。','For which a does x³ − 3x + a = 1 have three distinct real roots?'),
+  [T('分离参数','Isolate the parameter'),T('把含 a 的部分移到右边，水平线的高度是 1 − a。','Rearrange so the horizontal line has height 1 − a.'),'x³ − 3x = 1 − a'],
+  [T('用极值划分高度','Use the two critical heights'),T('两极值分别为 2 和 −2。水平线必须严格处在中间，才能与三个单调分支各交一次。','The critical heights are 2 and −2. The line must lie strictly between them to meet all three branches in different points.'),'−2 < 1 − a < 2'],
+  [T('解不等式并检查边界','Solve and check the endpoints'),T('移项得 −3 < −a < 1，乘 −1 时两个不等号都要反向。端点只对应两个不同实根。','Subtract 1 and negate, reversing both signs. At either endpoint there are just two distinct roots.'),'−1 < a < 3']
+ ],
+ bound:[
+  T('若对所有 x ≥ 1 都有 x² ≥ kx − 1，求实数 k 的范围。','Find all real k such that x² ≥ kx − 1 for all x ≥ 1.'),
+  [T('先用特殊值找必要条件','Obtain a necessary condition'),T('取 x = 1，得 1 ≥ k − 1，所以必须 k ≤ 2。此时还需要证明它足够。','Substitution of x = 1 gives 1 ≥ k − 1, hence k ≤ 2. We still need sufficiency.')],
+  [T('在给定范围内证明充分性','Prove sufficiency on this domain'),T('因为 x ≥ 1 为正，k ≤ 2 时就有 kx ≤ 2x。','Since x ≥ 1 is positive, k ≤ 2 implies kx ≤ 2x.'),'x² − kx + 1 ≥ x² − 2x + 1 = (x − 1)² ≥ 0'],
+  [T('合并两个方向','Combine the two directions'),T('所以范围是 k ≤ 2。负数 x 已被排除，原先全体实数情形中的下界 −2 随之消失。','Thus k ≤ 2. Excluding negative x removes the lower bound of −2 from the unrestricted problem.')]
+ ]
+};
+
+// A null options list asks for an exact, typed numerical answer.
+const problems={
+ transform:[
+  [T('y = −2(x + 3)² + 4 的顶点横坐标是多少？','What is the x-coordinate of the vertex of y = −2(x + 3)² + 4?'),null,-3,T('让括号里的式子等于 0，得到 x = −3。','Set x + 3 equal to zero.')],
+  [T('将 y = x² 右移 2，再把每个点的纵坐标乘以 −3。所得函数是？','Translate y = x² right by 2, then multiply each height by −3. Which function results?'),['y = −3x² − 2','y = −3(x − 2)²','y = (−3x − 2)²'],1,T('水平平移改变输入。乘以 −3 作用于整个输出，所以系数在括号外。','The translation changes the input. The factor −3 multiplies the entire output.')],
+  [T('顶点是 (−1, 2) 的抛物线 y = a(x + 1)² + 2 经过 (1, −6)。求 a。','The parabola y = a(x + 1)² + 2 passes through (1, −6). Find a.'),null,-2,T('代入得 −6 = 4a + 2，所以 a = −2。','Substitution gives −6 = 4a + 2, so a = −2.')]
+ ],
+ derivative:[
+  [T('曲线 y = x³ − 3x 在 x = −1 处的切线斜率是多少？','What is the tangent slope of y = x³ − 3x at x = −1?'),null,0,T('导数是 3x² − 3，代入 −1 得 0。函数值 2 是高度。','The derivative is 3x² − 3, giving 0 at −1. The height is 2.')],
+  [T('曲线 y = x² + 1 有一条斜率为 −4 的切线。它的纵截距是多少？','A tangent to y = x² + 1 has slope −4. What is its y-intercept?'),null,-3,T('由 2x = −4 得切点 (−2, 5)。代入 y = −4x + b，得到 b = −3。','The contact is at (−2, 5) since 2x = −4. Substitution in y = −4x + b gives b = −3.')],
+  [T('过 (0, −4) 能作几条 y = x² 的切线？','How many tangents to y = x² pass through (0, −4)?'),['0','1','2'],2,T('设切点横坐标为 t，切线为 y = 2tx − t²。代入得 t² = 4，所以有两个切点。','Substitution into y = 2tx − t² gives t² = 4, hence two contacts.')]
+ ],
+ extrema:[
+  [T('f ′(x) = (x − 2)²，x = 2 是什么点？','If f ′(x) = (x − 2)², what happens at x = 2?'),[T('极大值点','Local maximum'),T('极小值点','Local minimum'),T('无极值的驻点','Stationary, no extremum')],2,T('导数在 2 两侧均为正，原函数在两边都递增。','On either side the derivative is positive, so f keeps increasing.')],
+  [T('函数 f(x) = x³ − 12x 的极大值是多少？','What is the local maximum value of x³ − 12x?'),null,16,T('f ′(x) = 3(x − 2)(x + 2)，在 −2 处从正变负。代入得 f(−2) = 16。','The derivative 3(x − 2)(x + 2) changes from positive to negative at −2. The value there is 16.')],
+  [T('求 f(x) = x³ − 3x 在 [−3, 1] 上的最小值。','Find the minimum of x³ − 3x on [−3, 1].'),null,-18,T('比较 f(−3) = −18、f(−1) = 2 和 f(1) = −2。最小值在左端点取得。','Compare f(−3) = −18, f(−1) = 2 and f(1) = −2. The left endpoint wins.')]
+ ],
+ roots:[
+  [T('x³ − 3x = −2 有几个不同的实根？','How many distinct real roots does x³ − 3x = −2 have?'),null,2,T('移项分解得 (x − 1)²(x + 2) = 0，实根为 −2 和 1。','Factor as (x − 1)²(x + 2) = 0. The roots are −2 and 1.')],
+  [T('方程 x³ − 3x = 2a 有三个不同实根的条件是？','When does x³ − 3x = 2a have three distinct roots?'),['−1 < a < 1','−1 ≤ a ≤ 1','−2 < a < 2'],0,T('水平线的高度必须满足 −2 < 2a < 2。端点有两个根重合。','Its height satisfies −2 < 2a < 2. Two roots coincide at the endpoints.')],
+  [T('方程 x³ − 12x = m 恰有两个不同的实根。求正数 m。','The equation x³ − 12x = m has exactly two distinct real roots. Find the positive m.'),null,16,T('在 x = ±2 处导数为零，两个极值为 ±16。取正的临界高度得到 16。','The derivative vanishes at ±2, giving critical heights ±16. The positive height is 16.')]
+ ],
+ bound:[
+  [T('若 x² ≥ kx − 4 对一切实数 x 成立，k 最大是多少？','If x² ≥ kx − 4 for all real x, what is the largest k?'),null,4,T('最小差值为 4 − k²/4，需要它非负，得 |k| ≤ 4。','The minimum gap 4 − k²/4 must be nonnegative, giving |k| ≤ 4.')],
+  [T('若 x² > kx − 1 对一切实数 x 成立，求 k 的范围。','When is x² > kx − 1 true for every real x?'),['−2 ≤ k ≤ 2','−2 < k < 2','k < 2'],1,T('最小差值 1 − k²/4 必须严格大于 0。切点也不允许出现。','The minimum gap 1 − k²/4 must be strictly positive, excluding both tangencies.')],
+  [T('若对任意 x ≥ 2 都有 x² ≥ kx − 1，求 k 的最大值。','Find the largest k such that x² ≥ kx − 1 for all x ≥ 2.'),null,2.5,T('取 x = 2 得 k ≤ 5/2。取 k = 5/2 时，差为 (x − 2)(x − 1/2)，在给定范围内恒非负。','At x = 2, k ≤ 5/2. For that k the difference is (x − 2)(x − 1/2), nonnegative throughout the domain.')]
+ ]
+};
+const pages=$('pages'),body=$('pageBody');
+function progress(){
+ $('tabProgress').innerHTML='<span class="pips">'+[0,1,2].map(n=>'<i class="'+(correct.has(id+'-'+n)?'filled':'')+'"></i>').join('')+'</span>'+T('已答对 ','Correct ')+count(id)+' / 3';
+}
+function openPage(n,scroll=false){
+ tab=n;
+ for(const btn of pages.children)btn.setAttribute('aria-pressed',String(+btn.dataset.page===n));
+ progress();
+ const box=eq=>'<div class="formula">'+eq.map(s=>math(s)).join('<br>')+'</div>';
+ const go=(j,txt)=>'<button class="outlineBtn" data-tab="'+j+'">'+txt+'</button>';
+ if(n===0){
+  const [q,p1,p2,eq,warn,trial]=proofs[id]();
+  body.innerHTML='<div class="reasoning"><div><h2>'+q+'</h2><p>'+p1+'</p><p>'+p2+'</p></div><div>'+box(eq)+'<p class="caution">'+warn+'</p></div></div><p><b>'+T('动手验证　','Try it. ')+'</b>'+trial+'</p><div class="noteflow">'+go(1,T('看一道例题','Work through an example'))+(id==='derivative'?'<a href="#slope">'+T('打开割线逼近实验','Explore secants')+'</a>':'')+'</div>';
+ }else if(n===1){
+  const [q,...steps]=id==='roots'&&state.advanced?[
+   T('方程 x³ − 3ax = 1/4 有三个不同实根，求实数 a 的范围。','For which real a does x³ − 3ax = 1/4 have three distinct real roots?'),
+   [T('先排除单调的情形','Exclude monotone cases'),T('如果 a ≤ 0，函数始终递增，方程只有一个实根。因此必须有 a > 0。','If a ≤ 0, the function is strictly increasing. Three roots require a > 0.')],
+   [T('比较极大值和直线高度','Compare the maximum with the line'),T('极小值为负，必然小于 1/4。只需再让极大值大于 1/4。','The local minimum is negative, hence below 1/4. The maximum must exceed 1/4.'),'2a√a > 1/4　⇔　a³ > 1/64'],
+   [T('检验分界值','Check the boundary'),T('所以 a > 1/4。若 a = 1/4，水平线在极大值点处与曲线相切，只剩两个不同实根。','Thus a > 1/4. At a = 1/4, tangency at the local maximum leaves two distinct real roots.')]
+  ]:examples[id];
+  body.innerHTML='<div class="worked"><h2>'+q+'</h2><p>'+T('先在纸上写出第一步，再展开核对。','Write down your first step, then reveal the reasoning.')+'</p><div class="steps">'+steps.map(([title,desc,eq])=>'<details><summary>'+title+ic('down')+'</summary><div>'+desc+(eq?box([eq]):'')+'</div></details>').join('')+'</div><div class="noteflow">'+go(2,T('独立做变式','Practice on your own'))+'</div></div>';
+ }else practice();
+ body.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>openPage(+btn.dataset.tab,true));
+ if(scroll)requestAnimationFrame(()=>$('notebook').scrollIntoView({block:'start'}))
+}
+for(const btn of pages.children)btn.onclick=()=>openPage(+btn.dataset.page,true);
+$('tabProgress').onclick=()=>openPage(2,true);
+function practice(){
+ const idx=positions[id],code=id+'-'+idx,[question,opts,ans,reason]=problems[id][idx];
+ const tabs=()=>[0,1,2].map(n=>'<button data-index="'+n+'" aria-pressed="'+(n===idx)+'" class="'+(correct.has(id+'-'+n)?'passed':missed.has(id+'-'+n)?'missed':'')+'">'+(n+1)+'</button>').join('');
+ body.innerHTML=`<div class="practice"><div class="row"><span class="questionCount">${[T('概念辨析','Concept'),T('独立计算','Apply'),T('综合迁移','Transfer')][idx]} · ${idx+1} / 3</span><div class="questionTabs" id="numbers">${tabs()}</div></div>
+ <h3 id="problem">${question}</h3>
+ ${opts?'<div class="choiceGrid">'+opts.map((o,n)=>'<button class="choice" data-answer="'+n+'"><b>'+'ABC'[n]+'</b>'+o+'</button>').join('')+'</div>':
+ '<form class="fillAnswer"><input type="text" id="numeric" aria-labelledby="problem" autocomplete="off" maxlength="48" required placeholder="'+T('输入数值或分数','Number or fraction')+'"><button>'+T('检查答案','Check answer')+'</button></form>'}
+ <div id="verdict" role="status"></div>
+ <div class="noteflow"><button id="nextPractice" class="outlineBtn">${T('换一题','Next question')}</button><button id="tryAgain" hidden class="textAction">${T('再做一次','Retry')}</button></div></div>`;
+ function submit(n){
+  const good=n===ans;
+  if(good){correct.add(code);missed.delete(code)}else{missed.add(code);correct.delete(code)}
+  save();progress();$('numbers').innerHTML=tabs();
+  for(const el of body.querySelectorAll('.choice')){
+   el.disabled=true;if(+el.dataset.answer===ans)el.classList.add('yes');else if(+el.dataset.answer===n)el.classList.add('no');
+  }
+  for(const el of body.querySelectorAll('form input,form button'))el.disabled=true;
+  const value=opts?opts[ans]:pretty(ans);
+  $('verdict').innerHTML='<b class="'+(good?'yes':'no')+'">'+(good?T('答对了。','Correct.'):T('答案是 '+value+'。','Answer: '+value+'.'))+'</b>'+reason;
+  $('tryAgain').hidden=false
+ }
+ $('tryAgain').onclick=()=>practice();
+ const jump=n=>{positions[id]=n;save();practice()};
+ $('numbers').onclick=e=>{if(e.target.hasAttribute('data-index'))jump(+e.target.dataset.index)};
+ $('nextPractice').onclick=()=>jump((idx+1)%3);
+ for(const btn of body.querySelectorAll('.choice'))btn.onclick=()=>submit(+btn.dataset.answer);
+ if(!opts)body.querySelector('form').onsubmit=e=>{
+  e.preventDefault();const s=$('numeric').value.normalize('NFKC').replace(/−/g,'-').trim().split('/');
+  if(s.length>2||s.some(p=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(p.trim()))||+s[1]===0){
+   $('verdict').textContent=T('请输入一个数或分数，分母不能为 0。','Use a number or a fraction with a nonzero denominator.');return
+  }
+  submit(+s[0]/(s.length===2?+s[1]:1))
+ }
+}
+
+
+ return {route,connect,sameSection,linkFor};
+})();
+
 
 if(english){
 'use strict';
@@ -303,12 +1398,12 @@ const labs={
  basket:['Shoot','Parabola basketball','Adjust the arc and aim for five baskets. The dotted line predicts the shot.','#ed5c28','#b53c12','#fff0e7'],
  slope:['Derivative','From secant to tangent','Drag A to choose a point, then bring B toward it from either side.','#00867c','#006f69','#e7f6f2'],
  trig:['Trig','Unroll a circle into waves','Drag the point around the circle and see its coordinates trace two waves.','#466de2','#2d4ebc','#edf2ff'],
- orbit:['Ellipse','Elliptical billiards','Drag the white point and predict where a ball from the left focus will bounce.','#007e70','#096459','#e5f5ef'],
+ orbit:['Billiards','Elliptical billiards','Drag the white point and predict where a ball from the left focus will bounce.','#007e70','#096459','#e5f5ef'],
  sound:['Harmony','See musical intervals','Use two tones to control horizontal and vertical motion.','#7953d4','#6645b8','#f1edff']
 };
 html('nav',Object.entries(labs).map(([key,data])=>`<a href="#${key}" id="nav-${key}">${icon(key)}${data[0]}</a>`).join(''));
-html('copy',icon('share')+'Copy link');
-$('repo').insertAdjacentHTML('beforeend',icon('arrowUp'));
+ML.connect(url,copyText,openOldProblem);
+
 html('swapQ','Next question'+icon('refresh'));
 function alertUser(msg){set('notice',msg);$('notice').hidden=false;clearTimeout(toastID);toastID=setTimeout(()=>$('notice').hidden=true,2700)}
 function url(){
@@ -320,7 +1415,7 @@ async function copyText(t){
  catch(e){$('manual').value=t;$('linkBox').showModal();$('manual').select()}
 }
 $('closeLink').onclick=()=>$('linkBox').close();
-$('copy').onclick=()=>copyText(url());
+
 function startAudio(){
  try{
   context??=new (window.AudioContext||window.webkitAudioContext)();
@@ -985,13 +2080,24 @@ for(const id of Object.keys(questionBank)){const n=saved.position?.[id];if(Numbe
 function saveStudy(){
  try{localStorage.setItem(storageKey,JSON.stringify({passed:[...passed],missed:[...missed],position:quizPosition}))}catch(e){}
 }
+function openOldProblem(lab,n){
+ quizPosition[lab]=n;saveStudy();
+ if(lab===active){renderQuiz()}else{reviewJump=true;location.hash=lab}
+ requestAnimationFrame(()=>$('quiz').scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'}))
+}
+function groupKeys(){
+ return validKeys.filter(k=>ML.sameSection(active,k.split('-')[0]))
+}
 function showProgress(){
- set('mastery','Progress · '+passed.size+' / '+validKeys.length);
- set('reviewCount',missed.size?'To review: '+missed.size+' questions':'Mastered: '+passed.size+' questions');
- $('masterBar').max=validKeys.length;$('masterBar').value=passed.size;
- html('moduleProgress',Object.keys(questionBank).map(id=>{
-  const total=questionBank[id].length,count=questionBank[id].filter((_,i)=>passed.has(id+'-'+i)).length;
-  return `<a class="${count===total?'done':''}" ${id===active?'aria-current="page"':''} href="#${id}">${labs[id][0]}<b>${count}/${total}</b></a>`
+ const keys=groupKeys(),count=keys.filter(k=>passed.has(k)).length,errors=keys.filter(k=>missed.has(k)).length;
+ set('mastery',(english?'Progress':'答题进度')+' · '+count+' / '+keys.length);
+ set('reviewCount',errors?(english?errors+' to review':'待复习 '+errors+' 题'):(english?count+' correct':'已答对 '+count+' 题'));
+ $('masterBar').max=keys.length;$('masterBar').value=count;
+ const list=Object.keys(questionBank).filter(k=>ML.sameSection(k,active));
+ $('moduleProgress').style.gridTemplateColumns='repeat('+list.length+',1fr)';
+ html('moduleProgress',list.map(id=>{
+  const total=questionBank[id].length,n=questionBank[id].filter((_,i)=>passed.has(id+'-'+i)).length;
+  return `<a class="${n===total?'done':''}" ${id===active?'aria-current="page"':''} href="#${id}">${labs[id][0]}<b>${n}/${total}</b></a>`
  }).join(''));
 }
 function renderQuiz(){
@@ -1010,11 +2116,11 @@ function renderQuiz(){
   title();saveStudy();showProgress();feedback.hidden=false;
   const summary=good?'Correct! ':'The answer is '+('ABC'[answer])+'. ';
   set('answer',summary+reason);
-  if(good)alertUser(passed.size===validKeys.length?'All '+validKeys.length+' questions completed!':'Mastered: '+passed.size+' / '+validKeys.length+' questions')
+  if(good)alertUser($('mastery').textContent)
  });
  $('swapQ').onclick=()=>{quizPosition[active]=(idx+1)%questions.length;saveStudy();renderQuiz()};
  $('reviewQ').onclick=()=>{
-  const target=[...missed,...validKeys.filter(k=>!passed.has(k))][0];
+  const keys=groupKeys(),target=keys.find(k=>missed.has(k))||keys.find(k=>!passed.has(k));
   if(!target){alertUser('All questions mastered!');return}
   const [lab,n]=target.split('-');quizPosition[lab]=+n;saveStudy();
   if(lab===active){renderQuiz()}else{reviewJump=true;location.hash=lab}
@@ -1026,6 +2132,10 @@ function renderQuiz(){
 const modules={basket:setUpCourt,slope:()=>setUpSlope(),trig:()=>setUpTrig(),orbit:()=>setUpOrbit(),sound:()=>setUpSound()};
 function selectLab(){
  const hash=location.hash.slice(1);
+ if(ML.route(hash)){
+  if(active){stop();silence();dragging=null;dragHandler=null;active='';$('notice').hidden=true}
+  return
+ }
  const name=Object.hasOwn(modules,hash)?hash:'basket';
  const hard=hash==='basket-hard';
  if(active===name&&blind===hard)return;
@@ -1035,7 +2145,7 @@ function selectLab(){
  const [,title,lead,accent,deep,light]=labs[name];
  for(const [k,v] of Object.entries({accent,deep,light}))document.documentElement.style.setProperty('--'+k,v);
  document.title='MathLens · '+title;set('heading',title);set('lead',lead);
- for(const key of Object.keys(modules)){const a=$('nav-'+key);if(key===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ for(const key of Object.keys(modules)){const a=$('nav-'+key);a.hidden=!ML.sameSection(key,name);if(key===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  for(const id of ['panel','stage'])$(id).dataset.id=name;
  $('result').hidden=true;html('result','');$('learn').open=false;
  html('achievement','');html('overlay','');html('panel','');html('scene','');
@@ -1048,7 +2158,7 @@ selectLab();
 
 }else{
 'use strict';
-// MathLens v0.3 — all graphics and sound are generated locally.
+// MathLens v0.4 — all graphics and sound are generated locally.
 const $=id=>document.getElementById(id);
 const PI=Math.PI, TAU=2*PI, sin=Math.sin, cos=Math.cos, min=Math.min, max=Math.max;
 const clamp=(n,lo,hi)=>min(hi,max(lo,n));
@@ -1086,14 +2196,14 @@ const iconPaths={
 const icon=n=>`<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[n]}</svg>`;
 const labs={
  basket:['投篮','抛物线投篮','调好弧线，看看五球能进几个。虚线是预测轨迹。','#ed5c28','#b53c12','#fff0e7'],
- slope:['导数','从割线到切线','拖动 A 选择切点，再让 B 从左右两侧靠近它。','#00867c','#006f69','#e7f6f2'],
- trig:['三角函数','把圆展开成波','拖动圆上的点，看它的高度和横坐标怎样变成两条波。','#466de2','#2d4ebc','#edf2ff'],
- orbit:['椭圆','双焦点台球','拖动白色碰撞点，猜猜从左焦点打出的球会经过哪里。','#007e70','#096459','#e5f5ef'],
+ slope:['割线逼近','从割线到切线','拖动 A 选择切点，再让 B 从左右两侧靠近它。','#00867c','#006f69','#e7f6f2'],
+ trig:['单位圆','把圆展开成波','拖动圆上的点，看它的高度和横坐标怎样变成两条波。','#466de2','#2d4ebc','#edf2ff'],
+ orbit:['台球','双焦点台球','拖动白色碰撞点，猜猜从左焦点打出的球会经过哪里。','#007e70','#096459','#e5f5ef'],
  sound:['和音','看见和音','让两个音分别控制一个点的左右和上下运动。','#7953d4','#6645b8','#f1edff']
 };
 html('nav',Object.entries(labs).map(([key,data])=>`<a href="#${key}" id="nav-${key}">${icon(key)}${data[0]}</a>`).join(''));
-html('copy',icon('share')+'复制链接');
-$('repo').insertAdjacentHTML('beforeend',icon('arrowUp'));
+ML.connect(url,copyText,openOldProblem);
+
 html('swapQ','换一题'+icon('refresh'));
 function alertUser(msg){set('notice',msg);$('notice').hidden=false;clearTimeout(toastID);toastID=setTimeout(()=>$('notice').hidden=true,2700)}
 function url(){
@@ -1105,7 +2215,7 @@ async function copyText(t){
  catch(e){$('manual').value=t;$('linkBox').showModal();$('manual').select()}
 }
 $('closeLink').onclick=()=>$('linkBox').close();
-$('copy').onclick=()=>copyText(url());
+
 function startAudio(){
  try{
   context??=new (window.AudioContext||window.webkitAudioContext)();
@@ -1788,13 +2898,24 @@ for(const id of Object.keys(questionBank)){const n=saved.position?.[id];if(Numbe
 function saveStudy(){
  try{localStorage.setItem(storageKey,JSON.stringify({passed:[...passed],missed:[...missed],position:quizPosition}))}catch(e){}
 }
+function openOldProblem(lab,n){
+ quizPosition[lab]=n;saveStudy();
+ if(lab===active){renderQuiz()}else{reviewJump=true;location.hash=lab}
+ requestAnimationFrame(()=>$('quiz').scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'}))
+}
+function groupKeys(){
+ return validKeys.filter(k=>ML.sameSection(active,k.split('-')[0]))
+}
 function showProgress(){
- set('mastery','学习进度 · '+passed.size+' / '+validKeys.length);
- set('reviewCount',missed.size?'待复习 '+missed.size+' 题':'已掌握 '+passed.size+' 题');
- $('masterBar').max=validKeys.length;$('masterBar').value=passed.size;
- html('moduleProgress',Object.keys(questionBank).map(id=>{
-  const total=questionBank[id].length,count=questionBank[id].filter((_,i)=>passed.has(id+'-'+i)).length;
-  return `<a class="${count===total?'done':''}" ${id===active?'aria-current="page"':''} href="#${id}">${labs[id][0]}<b>${count}/${total}</b></a>`
+ const keys=groupKeys(),count=keys.filter(k=>passed.has(k)).length,errors=keys.filter(k=>missed.has(k)).length;
+ set('mastery',(english?'Progress':'答题进度')+' · '+count+' / '+keys.length);
+ set('reviewCount',errors?(english?errors+' to review':'待复习 '+errors+' 题'):(english?count+' correct':'已答对 '+count+' 题'));
+ $('masterBar').max=keys.length;$('masterBar').value=count;
+ const list=Object.keys(questionBank).filter(k=>ML.sameSection(k,active));
+ $('moduleProgress').style.gridTemplateColumns='repeat('+list.length+',1fr)';
+ html('moduleProgress',list.map(id=>{
+  const total=questionBank[id].length,n=questionBank[id].filter((_,i)=>passed.has(id+'-'+i)).length;
+  return `<a class="${n===total?'done':''}" ${id===active?'aria-current="page"':''} href="#${id}">${labs[id][0]}<b>${n}/${total}</b></a>`
  }).join(''));
 }
 function renderQuiz(){
@@ -1813,11 +2934,11 @@ function renderQuiz(){
   title();saveStudy();showProgress();feedback.hidden=false;
   const summary=good?'答对了！':'正确选项是 '+('ABC'[answer])+'。';
   set('answer',summary+reason);
-  if(good)alertUser(passed.size===validKeys.length?'全部 '+validKeys.length+' 题通关！':'已掌握 '+passed.size+' / '+validKeys.length+' 题')
+  if(good)alertUser($('mastery').textContent)
  });
  $('swapQ').onclick=()=>{quizPosition[active]=(idx+1)%questions.length;saveStudy();renderQuiz()};
  $('reviewQ').onclick=()=>{
-  const target=[...missed,...validKeys.filter(k=>!passed.has(k))][0];
+  const keys=groupKeys(),target=keys.find(k=>missed.has(k))||keys.find(k=>!passed.has(k));
   if(!target){alertUser('全部题目已掌握！');return}
   const [lab,n]=target.split('-');quizPosition[lab]=+n;saveStudy();
   if(lab===active){renderQuiz()}else{reviewJump=true;location.hash=lab}
@@ -1829,6 +2950,10 @@ function renderQuiz(){
 const modules={basket:setUpCourt,slope:()=>setUpSlope(),trig:()=>setUpTrig(),orbit:()=>setUpOrbit(),sound:()=>setUpSound()};
 function selectLab(){
  const hash=location.hash.slice(1);
+ if(ML.route(hash)){
+  if(active){stop();silence();dragging=null;dragHandler=null;active='';$('notice').hidden=true}
+  return
+ }
  const name=Object.hasOwn(modules,hash)?hash:'basket';
  const hard=hash==='basket-hard';
  if(active===name&&blind===hard)return;
@@ -1838,7 +2963,7 @@ function selectLab(){
  const [,title,lead,accent,deep,light]=labs[name];
  for(const [k,v] of Object.entries({accent,deep,light}))document.documentElement.style.setProperty('--'+k,v);
  document.title='MathLens · '+title;set('heading',title);set('lead',lead);
- for(const key of Object.keys(modules)){const a=$('nav-'+key);if(key===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ for(const key of Object.keys(modules)){const a=$('nav-'+key);a.hidden=!ML.sameSection(key,name);if(key===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  for(const id of ['panel','stage'])$(id).dataset.id=name;
  $('result').hidden=true;html('result','');$('learn').open=false;
  html('achievement','');html('overlay','');html('panel','');html('scene','');
